@@ -13,7 +13,7 @@ Projet open source communautaire pour les familles concernées par les troubles 
 
 La version Nuxt fonctionnait bien, mais elle reposait sur des centaines de paquets npm. Pour suivre les failles découvertes dans ces dépendances, il fallait empiler les correctifs (une vingtaine de surcharges `pnpm` à la fin). Or chaque dépendance est une porte d'entrée possible, et le contexte a changé : les attaques ciblées contre des sites français se multiplient, et des outils d'IA rendent la recherche de failles beaucoup plus accessible. Pour un annuaire tenu par une seule personne, la meilleure défense est de réduire ce qu'il faut surveiller.
 
-Django répond à ce besoin. Il protège nativement contre les failles web les plus courantes (injections SQL grâce à son ORM, CSRF, XSS), il inclut une administration complète pour la modération, il publie des versions maintenues sur le long terme, et le projet tient en une dizaine de dépendances Python verrouillées. SQLite suffit pour un site surtout consulté en lecture, et simplifie les sauvegardes. Les adresses publiques du site Nuxt ont été conservées.
+Django répond à ce besoin. Il protège nativement contre les failles web les plus courantes (injections SQL grâce à son ORM, CSRF, XSS), il inclut une administration complète pour la modération, il publie des versions maintenues sur le long terme, et le projet tient en une dizaine de dépendances Python verrouillées. SQLite suffit pour un site surtout consulté en lecture, et simplifie les sauvegardes.
 
 <p align="center">
   <a href="https://www.annuaire-tsa.fr/"><img alt="Site" src="https://img.shields.io/badge/site-annuaire--tsa.fr-4f46e5?style=for-the-badge"></a>
