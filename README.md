@@ -15,8 +15,6 @@ La version Nuxt fonctionnait bien, mais elle reposait sur des centaines de paque
 
 Django répond à ce besoin. Il protège nativement contre les failles web les plus courantes (injections SQL grâce à son ORM, CSRF, XSS), il inclut une administration complète pour la modération, il publie des versions maintenues sur le long terme, et le projet tient en une dizaine de dépendances Python verrouillées. SQLite suffit pour un site surtout consulté en lecture, et simplifie les sauvegardes. Les adresses publiques du site Nuxt ont été conservées.
 
-En septembre 2026, le site a enregistré environ **3 800 visites** (statistiques d’hébergement, **hors robots** déjà isolés — Googlebot, bingbot, crawlers SEO, etc.).
-
 <p align="center">
   <a href="https://www.annuaire-tsa.fr/"><img alt="Site" src="https://img.shields.io/badge/site-annuaire--tsa.fr-4f46e5?style=for-the-badge"></a>
   <img alt="Licence" src="https://img.shields.io/badge/licence-AGPL--3.0-blue?style=for-the-badge">
