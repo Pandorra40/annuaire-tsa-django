@@ -1,0 +1,348 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="h-1 filet-arc"></div>
+{% if ok %}
+<section class="bg-gray-50 py-20">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <div class="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-5 text-3xl" aria-hidden="true">✅</div>
+    <h1 class="text-2xl font-bold mb-3 text-gray-900">Suggestion envoyée !</h1>
+    <p class="text-gray-500 mb-8 max-w-lg mx-auto leading-relaxed">Merci. Chaque suggestion est relue à la main avant publication (souvent sous quelques jours). Ce n’est pas un compte : vous ne pourrez pas modifier la fiche ensuite sur le site.</p>
+    <a href="/" class="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 text-gray-700 rounded-xl text-sm font-semibold hover:bg-gray-50 transition-colors">← Retour à l'annuaire</a>
+  </div>
+</section>
+{% else %}
+<section class="bg-gray-50 min-h-screen py-10">
+  <div class="page-suggerer max-w-3xl mx-auto px-6">
+    <a href="/" class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-900 text-sm mb-6 transition-colors font-medium">← Retour à l'annuaire</a>
+    <p class="text-sm text-gray-500 mb-1">Suggérer un praticien</p>
+    <h1 class="si-famille text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">Suggérer un praticien</h1>
+    <h1 class="si-praticien text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">Suggérer votre fiche</h1>
+    <div class="texte-normal mt-3 text-gray-500 text-lg max-w-2xl">
+      <p class="si-famille">Vous connaissez un praticien spécialisé TSA qui n’apparaît pas ? Indiquez au minimum son identité, son numéro RPPS ou ADELI, et un moyen de le joindre.</p>
+      <p class="si-praticien">Elle sera relue avant d’être publiée. Identifiant professionnel (RPPS ou ADELI) et un moyen de contact sont obligatoires. Ce n’est pas un compte : vous ne pourrez pas la modifier ensuite.</p>
+    </div>
+    <div class="texte-falc mt-3 text-gray-500 text-lg max-w-2xl space-y-2">
+      <div class="si-famille space-y-2">
+        <p>Vous connaissez un professionnel spécialisé en autisme qui n’est pas sur le site ?</p>
+        <p>Il faut son nom, sa ville, son numéro officiel (RPPS ou ADELI), et un moyen de le joindre.</p>
+      </div>
+      <div class="si-praticien space-y-2">
+        <p>Votre fiche sera lue avant d’être publiée.</p>
+        <p>Le numéro RPPS ou ADELI est obligatoire.</p>
+        <p>Il faut aussi un téléphone ou un site.</p>
+        <p>Ce n’est pas un compte. Vous ne pourrez pas la modifier ensuite.</p>
+      </div>
+    </div>
+
+    <form class="form-suggerer mt-8 space-y-5" method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="bg-red-50 border border-red-200 rounded-2xl p-4 text-sm text-red-700" role="alert">⚠️ {{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <section class="bg-gray-50 border border-gray-200 rounded-2xl p-5" aria-labelledby="regles-admission">
+        <div class="texte-normal">
+          <h2 id="regles-admission" class="font-bold text-gray-900 mb-2">Conditions pour être publié</h2>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            L'annuaire ne référence que des praticiens inscrits au répertoire national
+            (RPPS ou ADELI) et joignables. Ces deux éléments sont <strong>obligatoires sur ce
+            formulaire</strong> — sans eux, la suggestion ne peut pas être publiée.
+          </p>
+          <details class="mt-3">
+            <summary class="text-sm font-semibold text-indigo-700 cursor-pointer hover:text-indigo-800">Voir les trois règles en détail</summary>
+            <ol class="mt-4 space-y-4 text-sm text-gray-700">
+              <li>
+                <strong class="block text-gray-900 mb-1">1. L'identifiant professionnel — sans exception</strong>
+                Délivré par l'Agence régionale de santé après contrôle du diplôme. C'est la seule
+                barrière simple contre les charlatans, nombreux autour de l'autisme. Une suggestion
+                sans numéro n'est pas acceptée ; une fiche déjà en ligne sans numéro est retirée.
+              </li>
+              <li>
+                <strong class="block text-gray-900 mb-1">2. Une activité en cours, et un moyen de contact</strong>
+                Téléphone ou site professionnel (Doctolib, page du cabinet…). Une fiche sans moyen
+                de contact ne mène nulle part : elle n'est pas publiée.
+              </li>
+              <li>
+                <strong class="block text-gray-900 mb-1">3. ADELI ou RPPS, les deux comptent</strong>
+                Les psychologues basculent progressivement de l'ADELI vers le RPPS depuis juin 2024.
+                Les deux numéros sont acceptés le temps de cette bascule.
+              </li>
+            </ol>
+            <p class="text-sm text-gray-500 mt-4 pt-3 border-t border-gray-200">
+              Une structure — cabinet, centre, institut — n'est pas une personne physique et n'a pas
+              de RPPS : son SIRET ou son FINESS peut être indiqué, sans être exigé. Un moyen de
+              contact reste obligatoire.
+            </p>
+          </details>
+        </div>
+        <div class="texte-falc text-sm text-gray-700 leading-relaxed space-y-3">
+          <h2 class="font-bold text-gray-900">Règles importantes</h2>
+          <p>Le numéro officiel (RPPS ou ADELI) est obligatoire.</p>
+          <p>Sans ce numéro, la fiche n’est pas publiée.</p>
+          <p>Il faut aussi un téléphone ou un site pour joindre le professionnel.</p>
+          <p>Pour un cabinet ou un centre, le SIRET ou FINESS est facultatif. Le contact reste obligatoire.</p>
+        </div>
+      </section>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="font-bold text-gray-900 text-lg mb-5 pb-4 border-b border-gray-100">Qui remplit ?</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Qui remplit ce formulaire">
+          <label class="choix-role flex items-start gap-3 border rounded-xl p-4 cursor-pointer transition-colors border-gray-200 bg-gray-50 hover:border-gray-300">
+            <input type="radio" name="role" value="famille"{% if form.role.value != "praticien" %} checked{% endif %} class="mt-1 accent-indigo-600 shrink-0">
+            <span>
+              <span class="block text-sm font-semibold text-gray-900">Une famille, un proche, un visiteur</span>
+              <span class="block text-xs text-gray-600 mt-1 leading-relaxed">Vous signalez un praticien. Identifiant et contact restent obligatoires pour qu’il puisse être publié.</span>
+            </span>
+          </label>
+          <label class="choix-role flex items-start gap-3 border rounded-xl p-4 cursor-pointer transition-colors border-gray-200 bg-gray-50 hover:border-gray-300">
+            <input type="radio" name="role" value="praticien"{% if form.role.value == "praticien" %} checked{% endif %} class="mt-1 accent-indigo-600 shrink-0">
+            <span>
+              <span class="block text-sm font-semibold text-gray-900">Le praticien lui-même</span>
+              <span class="block text-xs text-gray-600 mt-1 leading-relaxed">Le formulaire complet vous est proposé. Suggestion relue avant publication — ce n’est pas un compte.</span>
+            </span>
+          </label>
+        </div>
+        {{ form.role.errors }}
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="font-bold text-gray-900 text-lg mb-5 pb-4 border-b border-gray-100">Identité</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="{{ form.nom.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Nom et prénom *</label>
+            {{ form.nom }}
+            {{ form.nom.errors }}
+          </div>
+          <div>
+            <label for="{{ form.type.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Type de professionnel *</label>
+            {{ form.type }}
+            {{ form.type.errors }}
+          </div>
+        </div>
+        <div class="mt-5">
+          <p id="ages" class="block text-sm font-semibold text-gray-700 mb-2">Public reçu *</p>
+          <div class="flex flex-wrap gap-3" role="group" aria-labelledby="ages">
+            {% for choix in form.ages %}
+              <label class="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
+                <input type="checkbox" name="ages" value="{{ choix.data.value }}" class="checkbox-custom"{% if choix.data.selected %} checked{% endif %}>
+                {{ choix.choice_label }}
+              </label>
+            {% endfor %}
+          </div>
+          {{ form.ages.errors }}
+        </div>
+        <div class="mt-5 bg-emerald-50/70 border border-emerald-100 rounded-xl p-4">
+          <label class="flex items-start gap-3 cursor-pointer">
+            {{ form.fait_bilans }}
+            <span>
+              <span class="block text-sm font-semibold text-gray-800">Ce praticien réalise des bilans diagnostiques</span>
+              <span class="block text-xs text-gray-600 mt-1 leading-relaxed">
+                ADOS, ADI-R, WISC, évaluations à visée diagnostique.
+                <span class="si-praticien">Cette case affiche le badge sur l’annuaire. Le détail peut se décrire plus bas, si vous voulez.</span>
+                <span class="si-famille"><strong>Laissez décoché si vous ne savez pas</strong> —
+                une case décochée veut dire « on ne sait pas », jamais « il n'en fait pas ».</span>
+              </span>
+            </span>
+          </label>
+        </div>
+        <div class="mt-5">
+          <label for="{{ form.adeli.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5" data-label-adeli>Numéro RPPS ou ADELI *</label>
+          {{ form.adeli }}
+          {{ form.adeli.errors }}
+          <p id="adeli-aide" class="text-xs text-gray-500 mt-2 leading-relaxed" data-aide-adeli>
+            11 chiffres (RPPS) ou 9 chiffres (ADELI). Les deux sont acceptés. Sans ce numéro, la suggestion est refusée.
+            Où le trouver : sur une ordonnance, une feuille de soins, la carte professionnelle, ou sur
+            <a href="https://annuaire.sante.fr/" target="_blank" rel="noopener" class="underline hover:text-gray-700">annuaire.sante.fr</a>
+            (recherche par nom et ville).
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="si-famille font-bold text-gray-900 text-lg mb-5 pb-4 border-b border-gray-100">Où consulte-t-il ?</h2>
+        <h2 class="si-praticien font-bold text-gray-900 text-lg mb-5 pb-4 border-b border-gray-100">Où consultez-vous ?</h2>
+        <div class="mb-5">
+          <label for="{{ form.adresse.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Adresse <span class="text-gray-500 font-normal">(optionnel)</span></label>
+          {{ form.adresse }}
+          <p class="text-xs text-gray-500 mt-2 leading-relaxed">Rue et numéro, si vous les connaissez — la ville et le code postal suffisent sinon.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="{{ form.ville.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Ville *</label>
+            {{ form.ville }}
+            {{ form.ville.errors }}
+          </div>
+          <div>
+            <label for="{{ form.code_postal.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Code postal *</label>
+            {{ form.code_postal }}
+            {{ form.code_postal.errors }}
+          </div>
+        </div>
+        <button type="button" class="mt-4 text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors {% if form.adresse2.value or form.ville2.value or form.code_postal2.value %}hidden{% endif %}" data-ouvrir-lieu2>+ Ajouter un second lieu</button>
+        <div class="mt-5 pt-5 border-t border-gray-100 {% if not form.adresse2.value and not form.ville2.value and not form.code_postal2.value %}hidden{% endif %}" data-lieu2>
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-sm font-semibold text-gray-700">Second lieu</p>
+            <button type="button" class="text-xs text-gray-500 hover:text-gray-700 transition-colors" data-retirer-lieu2>Retirer</button>
+          </div>
+          <div class="mb-5">
+            <label for="{{ form.adresse2.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Adresse</label>
+            {{ form.adresse2 }}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="{{ form.ville2.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Ville</label>
+              {{ form.ville2 }}
+            </div>
+            <div>
+              <label for="{{ form.code_postal2.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Code postal</label>
+              {{ form.code_postal2 }}
+              {{ form.code_postal2.errors }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="font-bold text-gray-900 text-lg mb-5 pb-4 border-b border-gray-100 flex items-center">
+          Pratique
+          <span class="ml-auto text-xs text-gray-500 font-normal">Optionnel</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+          <div>
+            <label for="{{ form.delai.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Délai d'attente</label>
+            {{ form.delai }}
+          </div>
+          <label class="flex items-start gap-3 cursor-pointer text-sm text-gray-700 sm:pt-8">
+            {{ form.teleconsultation }}
+            <span>
+              <span class="block font-semibold text-gray-800">Propose la téléconsultation</span>
+              <span class="block text-xs text-gray-500 mt-1">Cochez seulement si vous en êtes sûr.</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="font-bold text-gray-900 text-lg mb-1 pb-4 border-b border-gray-100 flex items-center">
+          Comment le joindre
+          <span class="ml-auto text-xs text-gray-500 font-normal">Au moins un *</span>
+        </h2>
+        <p class="text-xs text-gray-500 mt-3 mb-4">Téléphone ou site web : l’un des deux suffit, les deux sont possibles. Sans moyen de contact, la fiche n’est pas publiée.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="{{ form.telephone.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Téléphone</label>
+            {{ form.telephone }}
+            {{ form.telephone.errors }}
+          </div>
+          <div>
+            <label for="{{ form.site_web.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Site web ou Doctolib</label>
+            {{ form.site_web }}
+            {{ form.site_web.errors }}
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 si-famille">
+        <h2 class="font-bold text-gray-900 text-lg mb-5 pb-4 border-b border-gray-100 flex items-center">
+          Ce que vous savez de lui
+          <span class="ml-auto text-xs text-gray-500 font-normal">Optionnel</span>
+        </h2>
+        <p class="text-sm text-gray-600 leading-relaxed bg-gray-50 border border-dashed border-gray-300 rounded-xl p-4 mb-5">
+          Les tarifs, les formations et le parcours ne vous sont pas demandés : vous n'avez pas
+          de raison de les connaître, et une information approximative sur une fiche publique
+          fait plus de mal que de bien. Nous les demanderons au praticien.
+        </p>
+        <label for="{{ form.ce_que_je_sais.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">En quelques mots <span class="text-gray-500 font-normal">(optionnel)</span></label>
+        {{ form.ce_que_je_sais }}
+        {{ form.ce_que_je_sais.errors }}
+        <div class="flex items-baseline justify-between gap-3 mt-1.5">
+          <p class="text-xs text-gray-500">Écrivez seulement ce dont vous êtes sûr. En cas de doute, laissez vide.</p>
+          <p class="text-xs shrink-0 tabular-nums text-gray-400" data-compteur-pour="{{ form.ce_que_je_sais.id_for_label }}">0 / 800</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 si-praticien">
+        <h2 class="font-bold text-gray-900 text-lg mb-5 pb-4 border-b border-gray-100 flex items-center">
+          Votre pratique
+          <span class="ml-auto text-xs text-gray-500 font-normal">Optionnel</span>
+        </h2>
+        <div class="space-y-5">
+          <p class="text-sm text-gray-600">Vous pouvez n’en remplir qu’une. Le champ Bilans précise la case ci-dessus, il ne la remplace pas.</p>
+          <div>
+            <label for="{{ form.types_intervention.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Types d'intervention</label>
+            {{ form.types_intervention }}
+            <div class="flex items-baseline justify-between gap-3 mt-1.5"><p class="text-xs text-gray-500">Communication, ABA, TEACCH, guidance parentale…</p><p class="text-xs shrink-0 tabular-nums text-gray-400" data-compteur-pour="{{ form.types_intervention.id_for_label }}">0 / 1500</p></div>
+          </div>
+          <div>
+            <label for="{{ form.bilans.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Bilans</label>
+            {{ form.bilans }}
+            <div class="flex items-baseline justify-between gap-3 mt-1.5"><p class="text-xs text-gray-500">ADI-R, ADOS, WISC, bilan de compétences…</p><p class="text-xs shrink-0 tabular-nums text-gray-400" data-compteur-pour="{{ form.bilans.id_for_label }}">0 / 1000</p></div>
+          </div>
+          <div>
+            <label for="{{ form.formations.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Formations complémentaires</label>
+            {{ form.formations }}
+            <div class="flex items-baseline justify-between gap-3 mt-1.5"><span></span><p class="text-xs shrink-0 tabular-nums text-gray-400" data-compteur-pour="{{ form.formations.id_for_label }}">0 / 1000</p></div>
+          </div>
+          <div>
+            <label for="{{ form.experience.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Expérience</label>
+            {{ form.experience }}
+            <div class="flex items-baseline justify-between gap-3 mt-1.5"><span></span><p class="text-xs shrink-0 tabular-nums text-gray-400" data-compteur-pour="{{ form.experience.id_for_label }}">0 / 1500</p></div>
+          </div>
+          <div>
+            <label for="{{ form.modalites.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Modalités</label>
+            {{ form.modalites }}
+            <div class="flex items-baseline justify-between gap-3 mt-1.5"><p class="text-xs text-gray-500">Cabinet, domicile, téléconsultation, horaires…</p><p class="text-xs shrink-0 tabular-nums text-gray-400" data-compteur-pour="{{ form.modalites.id_for_label }}">0 / 800</p></div>
+          </div>
+          <div>
+            <label for="{{ form.tarifs.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Tarifs</label>
+            {{ form.tarifs }}
+            <div class="flex items-baseline justify-between gap-3 mt-1.5"><span></span><p class="text-xs shrink-0 tabular-nums text-gray-400" data-compteur-pour="{{ form.tarifs.id_for_label }}">0 / 500</p></div>
+          </div>
+          <div>
+            <label for="{{ form.autres_infos.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Autres informations</label>
+            {{ form.autres_infos }}
+            <div class="flex items-baseline justify-between gap-3 mt-1.5"><p class="text-xs text-gray-500">Tout ce qui ne rentre pas ci-dessus — supervision de structures, parcours, partenariats…</p><p class="text-xs shrink-0 tabular-nums text-gray-400" data-compteur-pour="{{ form.autres_infos.id_for_label }}">0 / 2000</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="font-bold text-gray-900 text-lg mb-5 pb-4 border-b border-gray-100 flex items-center">
+          Comment vous répondre
+          <span class="ml-auto text-xs text-gray-500 font-normal">Optionnel</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+          <div>
+            <label for="{{ form.contact_auteur.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Votre adresse électronique</label>
+            {{ form.contact_auteur }}
+            {{ form.contact_auteur.errors }}
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
+            Si un renseignement manque, ou si la suggestion ne peut pas être publiée, je vous l’écris à cette adresse. Elle n’apparaît pas sur le site.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <label class="flex items-start gap-3 cursor-pointer">
+          {{ form.consentement }}
+          <span class="text-sm text-gray-600">J'accepte que les informations soient utilisées pour alimenter l'annuaire TSA et qu'elles soient visibles publiquement. *</span>
+        </label>
+        {{ form.consentement.errors }}
+      </div>
+
+      <div class="absolute -left-[9999px]" aria-hidden="true">
+        <label for="{{ form.adresse_complement.id_for_label }}">Ne pas remplir</label>
+        {{ form.adresse_complement }}
+      </div>
+      {{ form.jeton_temps }}
+
+      <div class="flex flex-wrap justify-end gap-3">
+        <a href="/" class="px-5 py-2.5 border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-50 transition-colors">Annuler</a>
+        <button type="submit" class="px-6 py-2.5 bg-gray-900 text-white rounded-xl text-sm font-semibold hover:bg-gray-700 transition-colors">Envoyer la suggestion →</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

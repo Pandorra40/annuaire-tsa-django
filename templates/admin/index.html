@@ -1,0 +1,81 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static "admin/css/dashboard.css" %}">{% endblock %}
+
+{% block coltype %}colMS{% endblock %}
+
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+
+{% block nav-breadcrumbs %}{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <div class="module">
+    <h2>Mode maintenance</h2>
+    {% if maintenance_modifiable %}
+    <form method="post" action="{% url 'admin:maintenance_reglage' %}">
+      {% csrf_token %}
+      <p>
+        <label>
+          <input type="checkbox" name="actif" value="1"{% if maintenance_actif %} checked{% endif %}>
+          Activer le mode maintenance
+        </label>
+      </p>
+      <p>
+        <label for="maintenance-message">Message affiché aux visiteurs</label><br>
+        <textarea id="maintenance-message" name="message" rows="3" cols="60">{{ maintenance_message }}</textarea>
+      </p>
+      <p><button type="submit" class="button default">Enregistrer</button></p>
+    </form>
+    {% else %}
+      <p>{% if maintenance_actif %}Activé{% else %}Désactivé{% endif %}</p>
+      <p>{{ maintenance_message }}</p>
+    {% endif %}
+  </div>
+
+  <div class="module">
+    <h2>Modération</h2>
+    <table>
+      <tbody>
+        {% for label, nombre, url_name in compteurs %}
+        <tr>
+          <th><a href="{% url url_name %}">{{ label }}</a></th>
+          <td><a href="{% url url_name %}">{{ nombre }}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+{% endblock %}
+
+{% block sidebar %}
+<div id="content-related">
+    <div class="module" id="recent-actions-module">
+        <h2>{% translate 'Recent actions' %}</h2>
+        <h3>{% translate 'My actions' %}</h3>
+            {% load log %}
+            {% get_admin_log 10 as admin_log for_user user %}
+            {% if not admin_log %}
+            <p>{% translate 'None available' %}</p>
+            {% else %}
+            <ul class="actionlist">
+            {% for entry in admin_log %}
+            <li class="{% if entry.is_addition %}addlink{% endif %}{% if entry.is_change %}changelink{% endif %}{% if entry.is_deletion %}deletelink{% endif %}">
+                {% if entry.is_deletion or not entry.get_admin_url %}
+                    {{ entry.object_repr }}
+                {% else %}
+                    <a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+            </ul>
+            {% endif %}
+    </div>
+</div>
+{% endblock %}

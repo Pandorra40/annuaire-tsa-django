@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none hero-accueil"></div>
+  <div class="absolute top-0 left-0 right-0 h-1 filet-arc"></div>
+  <div class="relative max-w-2xl mx-auto px-6 py-20 text-center">
+    <p class="text-7xl sm:text-8xl font-black text-gray-200 leading-none mb-6 tabular-nums" aria-hidden="true">404</p>
+    <h1 class="text-3xl sm:text-4xl font-black text-gray-900 mb-4 tracking-tight">Page introuvable</h1>
+    <p class="text-gray-600 text-lg leading-relaxed mb-10 max-w-md mx-auto">
+      Cette adresse n’existe pas ou a été déplacée. Revenez à l’annuaire ou explorez les ressources.
+    </p>
+    <div class="flex items-center justify-center gap-3 flex-wrap">
+      <a href="/" class="inline-flex items-center gap-2 px-5 py-3 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-700 transition-colors">← Retour à l'annuaire</a>
+      <a href="/cra" class="inline-flex items-center gap-2 px-5 py-3 border border-gray-200 bg-white text-gray-800 text-sm font-semibold rounded-xl hover:bg-gray-50 transition-colors">Centres CRA</a>
+      <a href="/associations" class="inline-flex items-center gap-2 px-5 py-3 border border-gray-200 bg-white text-gray-800 text-sm font-semibold rounded-xl hover:bg-gray-50 transition-colors">Associations</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

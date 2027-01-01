@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ title }}</title>
+  <link rel="icon" href="{% static 'annuaire/favicon.ico' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <div class="h-1.5 w-full bg-amber-400" aria-hidden="true"></div>
+  <main class="flex-1 flex items-center justify-center px-6 py-16">
+    <div class="max-w-lg w-full text-center">
+      <img src="{% static 'annuaire/logo-tsa.svg' %}" alt="Annuaire TSA" class="h-12 w-auto mx-auto mb-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-amber-700 mb-3">Maintenance</p>
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight mb-4">Site temporairement indisponible</h1>
+      <p class="text-slate-600 leading-relaxed mb-8">{{ message }}</p>
+      <p class="text-sm text-slate-500">Les familles et praticiens pourront à nouveau consulter l’annuaire dès la fin de l’intervention.</p>
+    </div>
+  </main>
+</body>
+</html>

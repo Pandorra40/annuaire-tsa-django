@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" class="text-md">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>{{ title }} — Annuaire TSA</title>
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <main class="max-w-lg mx-auto px-6 py-16">
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+      <h1 class="text-2xl font-black mb-4">Double authentification</h1>
+      {% if manquant %}
+        <p>Aucun second facteur n'est enregistré pour ce compte. Sur le serveur :</p>
+        <p class="mt-2"><code>python manage.py activer_2fa NOM_DU_COMPTE</code></p>
+      {% else %}
+        <form method="post">
+          {% csrf_token %}
+          <label for="code" class="block text-sm font-semibold text-gray-700 mb-1.5">Code à 6 chiffres</label>
+          <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 bg-gray-50 text-gray-900 transition-all">
+          {% if erreur %}<p class="mt-3 px-4 py-3 rounded-xl text-sm bg-red-50 text-red-800 border border-red-200">{{ erreur }}</p>{% endif %}
+          <p class="mt-4"><button type="submit" class="px-6 py-2.5 bg-gray-900 text-white rounded-xl text-sm font-semibold hover:bg-gray-700 transition-colors">Valider</button></p>
+        </form>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>

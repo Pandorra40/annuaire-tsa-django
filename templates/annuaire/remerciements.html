@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="relative overflow-hidden py-16 hero-degrade hero-accueil">
+  <div class="absolute top-0 left-0 right-0 h-1 filet-arc"></div>
+  <div class="absolute inset-0 pointer-events-none hero-points"></div>
+  <div class="relative max-w-3xl mx-auto px-6 text-center">
+    <h1 class="text-4xl sm:text-5xl font-black text-gray-900 mb-3 tracking-tight">Remerciements</h1>
+    <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+      Gratuit ne veut pas dire magique. Voici qui porte vraiment cet annuaire.
+    </p>
+  </div>
+</section>
+
+<section class="bg-gray-50 py-12">
+  <div class="max-w-3xl mx-auto px-6 space-y-6">
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
+      <p class="text-gray-600 leading-relaxed">
+        Le VPS d’entrée (Infomaniak) et le nom de domaine sont payés par
+        l’éditeur, une cinquantaine d’euros par an, sans demande de don.
+        L’application tourne en auto-hébergement sur son serveur.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
+      <div class="flex items-start gap-4 mb-5">
+        <div class="w-12 h-12 rounded-xl pastille-emeraude flex items-center justify-center shrink-0 text-xl" aria-hidden="true">🎁</div>
+        <div>
+          <h2 class="font-bold text-xl text-gray-900">Merci à celles et ceux qui portent le reste</h2>
+          <p class="text-gray-500 text-sm mt-1">
+            Des briques essentielles ne coûtent rien à ce site. Elles coûtent
+            quelque chose à d'autres.
+          </p>
+        </div>
+      </div>
+      <ul class="divide-y divide-gray-100">
+        <li class="py-3">
+          <p class="text-gray-900 font-medium text-sm">Certificat HTTPS</p>
+          <p class="text-gray-500 text-xs mt-0.5">Chiffre toutes les pages du site</p>
+          <p class="text-emerald-700 text-xs mt-1">↳ Let's Encrypt, association à but non lucratif vivant de dons</p>
+        </li>
+        <li class="py-3">
+          <p class="text-gray-900 font-medium text-sm">Envoi des courriels</p>
+          <p class="text-gray-500 text-xs mt-0.5">Formulaire de contact des praticiens</p>
+          <p class="text-emerald-700 text-xs mt-1">↳ Google pour l'acheminement</p>
+        </li>
+        <li class="py-3">
+          <p class="text-gray-900 font-medium text-sm">Hébergement du code</p>
+          <p class="text-gray-500 text-xs mt-0.5">Sauvegarde et publication des sources</p>
+          <p class="text-emerald-700 text-xs mt-1">↳ GitHub, filiale de Microsoft</p>
+        </li>
+        <li class="py-3">
+          <p class="text-gray-900 font-medium text-sm">Django et Tailwind CSS</p>
+          <p class="text-gray-500 text-xs mt-0.5">Toute l'interface du site</p>
+          <p class="text-emerald-700 text-xs mt-1">↳ Communautés du logiciel libre et leurs sponsors</p>
+        </li>
+        <li class="py-3">
+          <p class="text-gray-900 font-medium text-sm">Police OpenDyslexic</p>
+          <p class="text-gray-500 text-xs mt-0.5">Mode lecture, pour les personnes dyslexiques</p>
+          <p class="text-emerald-700 text-xs mt-1">↳ Publiée sous licence libre par son auteur</p>
+        </li>
+        <li class="py-3">
+          <p class="text-gray-900 font-medium text-sm">Fiches praticiens et associations</p>
+          <p class="text-gray-500 text-xs mt-0.5">La matière première de l'annuaire</p>
+          <p class="text-emerald-700 text-xs mt-1">↳ Autisme et TND Info Service et Tamis-Autisme</p>
+        </li>
+        <li class="py-3">
+          <p class="text-gray-900 font-medium text-sm">Centres Ressources Autisme</p>
+          <p class="text-gray-500 text-xs mt-0.5">La page des centres</p>
+          <p class="text-emerald-700 text-xs mt-1">↳ GNCRA — données publiques</p>
+        </li>
+        <li class="py-3">
+          <p class="text-gray-900 font-medium text-sm">Nouveautés livres</p>
+          <p class="text-gray-500 text-xs mt-0.5">Parutions récentes sur le TSA</p>
+          <p class="text-emerald-700 text-xs mt-1">↳ data.bnf.fr, service public de la Bibliothèque nationale</p>
+        </li>
+      </ul>
+      <p class="text-gray-600 leading-relaxed text-sm mt-5">
+        Rien de tout cela n'est tombé du ciel : ce sont des associations, des
+        services publics, des entreprises et surtout beaucoup de bénévoles
+        qui en portent la charge à notre place.
+      </p>
+      <p class="text-gray-600 leading-relaxed text-sm mt-3">
+        Cet annuaire rend la pareille : son code est publié sous licence
+        <a href="https://github.com/Pandorra40/annuaire-tsa" target="_blank" rel="noopener" class="text-indigo-600 hover:underline">AGPL-3.0</a>,
+        ce qui permet à quiconque de le reprendre, à condition d'en faire autant
+        à son tour.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl pastille-ambre flex items-center justify-center shrink-0 text-xl" aria-hidden="true">⏳</div>
+        <div>
+          <h2 class="font-bold text-xl text-gray-900 mb-3">Et le temps</h2>
+          <p class="text-gray-600 leading-relaxed">
+            Vérifier chaque fiche, écrire aux praticiens, traiter les signalements :
+            c'est le poste le plus lourd, et le seul qui ne figure sur aucune facture.
+            Il est bénévole et le restera.
+            <a href="/apropos" class="text-indigo-600 hover:underline">À propos du projet →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-indigo-50 rounded-2xl border border-indigo-100 p-6 sm:p-8">
+      <h2 class="font-bold text-xl text-gray-900 mb-3">Contribuer autrement</h2>
+      <p class="text-gray-700 leading-relaxed mb-4">
+        Un annuaire ne vaut que par la justesse de ses informations.
+        Si vous repérez une erreur ou connaissez un praticien absent, c'est ici :
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/signaler" class="inline-flex items-center px-4 py-2 rounded-xl bg-white border border-indigo-200 text-indigo-700 font-medium text-sm hover:bg-indigo-100 transition-colors">Signaler une erreur</a>
+        <a href="/suggerer" class="inline-flex items-center px-4 py-2 rounded-xl bg-white border border-indigo-200 text-indigo-700 font-medium text-sm hover:bg-indigo-100 transition-colors">Suggérer un praticien</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

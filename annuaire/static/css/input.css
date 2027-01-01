@@ -1,0 +1,348 @@
+@import "tailwindcss";
+@source "../../../templates/**/*.html";
+@source "../../../annuaire/**/*.py";
+@source "../../../annuaire/static/annuaire/**/*.js";
+@source "../../../config/**/*.py";
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('../annuaire/fonts/OpenDyslexic-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('../annuaire/fonts/OpenDyslexic-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('../annuaire/fonts/OpenDyslexic-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('../annuaire/fonts/OpenDyslexic-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('../annuaire/fonts/Figtree-latin.woff2') format('woff2');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('../annuaire/fonts/Figtree-latin-ext.woff2') format('woff2');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('../annuaire/fonts/NotoSans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('../annuaire/fonts/NotoSans-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme static {
+  --font-sans: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --color-gray-50: #F7F5FC;
+  --color-gray-100: #EEEBFA;
+  --color-gray-200: #E2DEF2;
+  --color-gray-300: #C7C0DE;
+  --color-gray-400: #7A759C;
+  --color-gray-500: #6E6A94;
+  --color-gray-600: #57527A;
+  --color-gray-700: #423D63;
+  --color-gray-800: #2D2A47;
+  --color-gray-900: #1B1830;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+html {
+  transition: background-color 0.2s ease, color 0.2s ease;
+  scroll-padding-block-start: 5rem;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:where(a, button, input:not([type="hidden"]), select, textarea, summary, [role="button"]):focus-visible {
+  outline: 2px solid var(--color-indigo-600, #4f46e5) !important;
+  outline-offset: 2px;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+html.text-sm { font-size: 14px; }
+html.text-md { font-size: 16px; }
+html.text-lg { font-size: 19px; }
+html.text-xl { font-size: 22px; }
+
+html.lecture main,
+html.lecture footer {
+  font-family: 'OpenDyslexic', Arial, sans-serif;
+  line-height: 1.65;
+}
+html.lecture h1,
+html.lecture h2,
+html.lecture h3,
+html.lecture h4,
+html.lecture h5,
+html.lecture h6 {
+  font-family: 'OpenDyslexic', Arial, sans-serif;
+}
+html.lecture * {
+  animation: none !important;
+  transition: none !important;
+}
+html.lecture .hover\:-translate-y-1:hover,
+html.lecture .hover\:-translate-y-0\.5:hover { transform: none !important; }
+
+html.falc main {
+  line-height: 1.7;
+  font-size: 1.05em;
+}
+html.falc main p { margin-bottom: 0.85em; }
+
+nav[aria-label="Navigation principale"] a[aria-current="page"] {
+  position: relative;
+}
+nav[aria-label="Navigation principale"] a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.15rem;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-indigo-600, #4f46e5);
+}
+
+html.contraste body { background: #ffffff !important; color: #000000 !important; }
+html.contraste .bg-white,
+html.contraste .bg-gray-50,
+html.contraste .bg-gray-100 { background: #ffffff !important; }
+html.contraste .text-gray-500,
+html.contraste .text-gray-400,
+html.contraste .text-gray-600 { color: #000000 !important; }
+html.contraste .border-gray-200,
+html.contraste .border-gray-100 { border-color: #000000 !important; }
+html.contraste .hero-degrade,
+html.contraste .bandeau-communaute,
+html.contraste .bandeau-qualite {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+}
+html.contraste .text-degrade-hero {
+  background: none !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+html.contraste .hero-points { background-image: none !important; }
+html.contraste .hero-degrade *,
+html.contraste .bandeau-communaute *,
+html.contraste .bandeau-qualite * { color: #000000 !important; }
+html.contraste .bandeau-communaute .bg-gray-900,
+html.contraste .bandeau-communaute .bg-gray-900 *,
+html.contraste .hero-degrade .bg-gray-900,
+html.contraste .hero-degrade .bg-gray-900 * {
+  color: #ffffff !important;
+}
+html.contraste .hero-degrade a:not([class*="bg-"]),
+html.contraste .bandeau-communaute a:not([class*="bg-"]),
+html.contraste .bandeau-qualite a:not([class*="bg-"]) {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-pulse { animation: none !important; }
+  .hover\:-translate-y-0\.5:hover,
+  .hover\:-translate-y-1:hover,
+  .hover\:shadow-md:hover,
+  .hover\:shadow-lg:hover {
+    transform: none !important;
+  }
+}
+
+.text-degrade-hero {
+  background-image: linear-gradient(90deg, #f87171 0%, #fb923c 20%, #fbbf24 40%, #4ade80 60%, #60a5fa 80%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #1B1830;
+}
+
+/* Dégradés Nuxt portés en classes : la CSP du site interdit les styles inline. */
+.hero-accueil { background: linear-gradient(160deg, #f8f4ff 0%, #f0f9ff 40%, #f0fdf4 70%, #fffbeb 100%); }
+.hero-asso { background: linear-gradient(160deg, #f0fdf4 0%, #f0f9ff 40%, #fdf4ff 70%, #fffbeb 100%); }
+.hero-cra { background: linear-gradient(160deg, #f5f3ff 0%, #f0f9ff 40%, #f0fdf4 70%, #fffbeb 100%); }
+.filet-arc { background: linear-gradient(90deg, #f87171, #fb923c, #fbbf24, #4ade80, #60a5fa, #a78bfa, #f472b6); }
+.hero-points {
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(239,68,68,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 30%, rgba(99,102,241,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(74,222,128,0.05) 0%, transparent 50%);
+}
+.hero-points-asso {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(74,222,128,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(99,102,241,0.07) 0%, transparent 50%);
+}
+.hero-points-cra {
+  background:
+    radial-gradient(ellipse at 25% 40%, rgba(139,92,246,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 60%, rgba(14,165,233,0.08) 0%, transparent 50%);
+}
+.hero-points-fiche {
+  background: radial-gradient(ellipse at 80% 50%, rgba(99,102,241,0.07) 0%, transparent 60%);
+}
+.bandeau-communaute { background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%); }
+.bandeau-communaute-points { background: radial-gradient(ellipse at 80% 50%, rgba(167,139,250,0.15) 0%, transparent 60%); }
+.bandeau-qualite { background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%); }
+.pastille-qualite { background: linear-gradient(135deg, #fb923c, #f59e0b); }
+.avatar-praticien { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+.avatar-asso { background: linear-gradient(135deg, #10b981, #059669); }
+.avatar-livre { background: linear-gradient(135deg, #fb923c, #f59e0b); }
+.avatar-nouveaute { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+.avatar-communaute { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+.avatar-contact { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+.avatar-cra { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+.avatar-intimagir { background: linear-gradient(135deg, #ec4899, #db2777); }
+.avatar-national { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+.avatar-specialise { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.avatar-chaine-0 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+.avatar-chaine-1 { background: linear-gradient(135deg, #0ea5e9, #6366f1); }
+.avatar-chaine-2 { background: linear-gradient(135deg, #10b981, #0ea5e9); }
+.video-fond-0 { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #d946ef 100%); }
+.video-fond-1 { background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 60%, #a855f7 100%); }
+.video-fond-2 { background: linear-gradient(135deg, #10b981 0%, #0ea5e9 60%, #6366f1 100%); }
+.video-halo { background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.16) 0%, transparent 60%); }
+.halo-emerald { background: radial-gradient(ellipse at 50% 0%, rgba(16,185,129,0.10) 0%, transparent 70%); }
+.halo-sky { background: radial-gradient(ellipse at 50% 0%, rgba(14,165,233,0.10) 0%, transparent 70%); }
+.halo-violet { background: radial-gradient(ellipse at 50% 0%, rgba(139,92,246,0.10) 0%, transparent 70%); }
+.pastille-ambre { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+.pastille-emeraude { background: linear-gradient(135deg, #10b981, #0d9488); }
+.titre-hero { font-size: clamp(2.5rem, 5.5vw, 4.5rem); text-wrap: balance; max-width: 20ch; }
+
+.metier-psychiatre, .actif-metier-psychiatre { background: #BE123C; }
+.metier-pedopsychiatre, .actif-metier-pedopsychiatre { background: #9A3412; }
+.metier-psychologue, .actif-metier-psychologue { background: #4338CA; }
+.metier-neuropsychologue, .actif-metier-neuropsychologue { background: #A21CAF; }
+.metier-orthophoniste, .actif-metier-orthophoniste { background: #0369A1; }
+.metier-ergotherapeute, .actif-metier-ergotherapeute { background: #15803D; }
+.metier-psychomotricien, .actif-metier-psychomotricien { background: #B45309; }
+.metier-structure, .actif-metier-structure { background: #57534E; }
+.texte-metier-psychiatre { color: #BE123C; }
+.texte-metier-pedopsychiatre { color: #9A3412; }
+.texte-metier-psychologue { color: #4338CA; }
+.texte-metier-neuropsychologue { color: #A21CAF; }
+.texte-metier-orthophoniste { color: #0369A1; }
+.texte-metier-ergotherapeute { color: #15803D; }
+.texte-metier-psychomotricien { color: #B45309; }
+.texte-metier-structure { color: #57534E; }
+
+[data-lecture][aria-pressed="true"] { background: #fef3c7; color: #b45309; }
+[data-contraste][aria-pressed="true"] { background: #1B1830; color: #ffffff; }
+[data-falc][aria-pressed="true"] { background: #e0f2fe; color: #075985; }
+
+.texte-falc { display: none; }
+html.falc .texte-normal { display: none; }
+html.falc .texte-falc { display: block; }
+
+.hp { position: absolute; left: -9999px; }
+.errorlist { color: #b91c1c; font-size: 0.75rem; margin-top: 0.5rem; padding: 0; list-style: none; }
+
+.page-suggerer .si-praticien { display: none; }
+.page-suggerer:has(input[name="role"][value="praticien"]:checked) .si-praticien { display: block; }
+.page-suggerer:has(input[name="role"][value="praticien"]:checked) .si-famille { display: none; }
+.choix-role:has(input:checked) { border-color: #6366f1; background: #eef2ff; }
+.corr-panneau { display: none; }
+.corr-panneau.ouvert { display: block; }
+/* .inline-flex est émis après .hidden : un bouton masqué resterait visible.
+   Ne pas cibler button.hidden : cela masquerait aussi hidden sm:flex. */
+.inline-flex.hidden { display: none; }
+details.contact-praticien > summary { list-style: none; cursor: pointer; }
+details.contact-praticien > summary::-webkit-details-marker { display: none; }
+details.contact-praticien[open] > summary { display: none; }
+.pastille-indigo { background: #4f46e5; }
+
+.checkbox-custom {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  color-scheme: light;
+}
+.checkbox-custom:checked {
+  background: #6366f1;
+  border-color: #6366f1;
+}
+.checkbox-custom:checked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 5px;
+  height: 9px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: translateY(-1px) rotate(45deg);
+}
+.checkbox-custom:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+input[type="radio"] { accent-color: #4f46e5; }
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24' stroke='%236b7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.5rem;
+}
+
+.video-cadre iframe { width: 100%; height: 100%; border: 0; display: block; }

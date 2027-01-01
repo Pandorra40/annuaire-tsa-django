@@ -1,0 +1,45 @@
+{% load affichage %}
+<article class="flex bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:border-indigo-200 hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+  <a class="flex flex-1 min-w-0 text-inherit no-underline" href="/praticien/{{ p.id }}">
+    <div class="w-14 sm:w-[4.5rem] shrink-0 flex flex-col items-center justify-center gap-0.5 text-white py-4 px-1 {% if p.type == "Psychiatre" %}metier-psychiatre{% elif p.type == "Pédopsychiatre" %}metier-pedopsychiatre{% elif p.type == "Psychologue" %}metier-psychologue{% elif p.type == "Neuropsychologue" %}metier-neuropsychologue{% elif p.type == "Orthophoniste" %}metier-orthophoniste{% elif p.type == "Ergothérapeute" %}metier-ergotherapeute{% elif p.type == "Psychomotricien" %}metier-psychomotricien{% else %}metier-structure{% endif %}" aria-label="{% if masquer_dept %}{{ p.type }}{% else %}Département {{ p.departement }}{% endif %}">
+      {% if masquer_dept %}
+        <span class="font-black text-base sm:text-lg tracking-tight leading-none">{{ p.type|abrege_metier }}</span>
+      {% else %}
+        <span class="font-black text-xl sm:text-2xl tabular-nums leading-none">{{ p.departement }}</span>
+        <span class="text-[0.55rem] font-bold uppercase tracking-wide opacity-90">dept</span>
+      {% endif %}
+    </div>
+    <div class="flex-1 min-w-0 p-4 sm:p-5">
+      <div class="flex items-center gap-2 flex-wrap mb-1">
+        <span class="font-black text-gray-900 text-lg">{{ p.nom }}</span>
+        {% if p.created_at|est_nouveau %}<span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-100">● Nouveau</span>{% endif %}
+      </div>
+      <p class="text-gray-700 text-sm mb-3">
+        <span class="font-semibold {% if p.type == "Psychiatre" %}texte-metier-psychiatre{% elif p.type == "Pédopsychiatre" %}texte-metier-pedopsychiatre{% elif p.type == "Psychologue" %}texte-metier-psychologue{% elif p.type == "Neuropsychologue" %}texte-metier-neuropsychologue{% elif p.type == "Orthophoniste" %}texte-metier-orthophoniste{% elif p.type == "Ergothérapeute" %}texte-metier-ergotherapeute{% elif p.type == "Psychomotricien" %}texte-metier-psychomotricien{% else %}texte-metier-structure{% endif %}">{{ p.type }}</span> · {{ p.ville }} ({{ p.departement }}){% if p.ville2 %} et {{ p.ville2 }}{% if p.departement2 %} ({{ p.departement2 }}){% endif %}{% endif %}
+      </p>
+      <div class="flex flex-wrap gap-1.5">
+        {% for age in p.ages_liste %}
+          <span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 text-xs font-medium rounded-full">{{ age }}</span>
+        {% empty %}
+          <span class="px-2.5 py-1 bg-gray-50 text-gray-500 text-xs font-medium rounded-full">Public non précisé</span>
+        {% endfor %}
+        {% if p.fait_bilans == 1 %}<span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-100">Réalise des bilans</span>{% endif %}
+        {% if p.teleconsultation %}<span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-medium rounded-full">Téléconsultation</span>{% endif %}
+        {% if p.delai %}<span class="px-2.5 py-1 text-xs font-medium rounded-full {% if p.delai|delai_court %}bg-emerald-50 text-emerald-700{% else %}bg-amber-50 text-amber-700{% endif %}">Délai : {{ p.delai }}</span>{% endif %}
+      </div>
+      <div class="border-t border-gray-100 mt-4 pt-3.5 flex items-center justify-between gap-3 flex-wrap">
+        <span>{% if not p.telephone %}<span class="text-sm text-gray-600">Téléphone non renseigné</span>{% endif %}</span>
+        <span class="flex items-center gap-3 ml-auto">
+          {% if p.confirmations %}<span class="text-xs text-emerald-700 font-medium"><span aria-hidden="true">✓</span> {{ p.confirmations }} confirmation{{ p.confirmations|pluralize }}</span>{% endif %}
+          <span class="text-xs text-gray-600">Voir la fiche →</span>
+        </span>
+      </div>
+    </div>
+  </a>
+  {% if p.telephone %}
+    <a class="shrink-0 self-stretch flex flex-col items-center justify-center gap-1 px-3 sm:px-4 border-l border-gray-100 bg-indigo-50/50 text-indigo-700 hover:bg-indigo-50 text-sm font-semibold min-w-[5.5rem] no-underline" href="{{ p.telephone|telephone_href }}" aria-label="Appeler {{ p.nom }} au {{ p.telephone|telephone_affiche }}">
+      <span class="text-xs font-bold uppercase tracking-wide">Appeler</span>
+      <span class="text-xs sm:text-sm text-center leading-tight tabular-nums">{{ p.telephone|telephone_affiche }}</span>
+    </a>
+  {% endif %}
+</article>

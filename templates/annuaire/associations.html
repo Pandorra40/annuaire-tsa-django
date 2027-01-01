@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load affichage liens %}
+{% block content %}
+<section class="relative overflow-hidden py-20 text-center hero-degrade hero-asso">
+  <div class="absolute top-0 left-0 right-0 h-1 filet-arc"></div>
+  <div class="absolute inset-0 pointer-events-none hero-points-asso"></div>
+  <div class="relative max-w-4xl mx-auto px-6">
+    <div class="inline-flex items-center gap-2 bg-white border border-gray-200 shadow-sm rounded-full px-4 py-1.5 text-gray-700 text-sm font-medium mb-8">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
+      {{ total_publie }} association{{ total_publie|pluralize }} référencée{{ total_publie|pluralize }}
+    </div>
+    <h1 class="text-5xl sm:text-6xl font-black text-gray-900 mb-5 tracking-tight leading-tight">
+      Associations<br><span class="text-degrade-hero">TSA en France</span>
+    </h1>
+    <p class="text-gray-700 text-lg max-w-2xl mx-auto leading-relaxed">Associations de familles, de personnes concernées et de professionnels spécialisés dans les troubles du spectre autistique.</p>
+    <p class="mt-8"><a class="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 bg-white text-gray-800 font-semibold rounded-xl hover:bg-gray-50 shadow-sm" href="/associations/suggerer">+ Suggérer une association</a></p>
+  </div>
+</section>
+<section class="bg-gray-50 py-12">
+  <div class="max-w-5xl mx-auto px-6">
+    <form class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 mb-8" method="get">
+      <label for="q" class="block text-sm font-semibold text-gray-800 mb-2">Rechercher une association</label>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="q" type="search" name="q" value="{{ q }}" placeholder="Nom, ville, département, service…" aria-label="Rechercher une association par nom, ville, département ou service" class="flex-1 w-full px-4 py-3 border border-gray-200 rounded-xl text-base bg-gray-50 text-gray-900">
+        <select id="dept" name="dept" class="w-full sm:w-64 px-4 py-3 border border-gray-200 rounded-xl text-base bg-gray-50 text-gray-900" aria-label="Département">
+          <option value="">Tous les départements</option>
+          {% for d in departements %}
+            <option value="{{ d.num }}" {% if dept == d.num %}selected{% endif %}>{{ d.nom }} ({{ d.num }}) — {{ d.n }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% if services %}<input type="hidden" name="services" value="{{ services|join:',' }}">{% endif %}
+      <p class="mt-3"><button type="submit" class="inline-flex px-4 py-2 bg-gray-900 text-white text-sm font-semibold rounded-xl">Rechercher</button></p>
+      <div class="mt-3 pt-3 border-t border-gray-100">
+        <button type="button" class="sm:hidden w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-gray-800 border border-gray-200 rounded-xl bg-gray-50" data-filtres aria-expanded="false" aria-controls="services-corps">
+          <span>Filtres par service{% if services %} ({{ services|length }}){% endif %}</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div id="services-corps" class="flex flex-wrap gap-2 max-sm:mt-3 hidden sm:flex">
+          {% for s in services_filtres %}
+            {% if s in services %}
+              <a class="px-3 py-1.5 max-sm:min-h-11 rounded-full text-xs font-medium border bg-gray-900 text-white border-gray-900" href="?q={{ q }}&dept={{ dept }}&services={% for x in services %}{% if x != s %}{{ x }}{% if not forloop.last %},{% endif %}{% endif %}{% endfor %}" aria-pressed="true">{{ s }} <span class="tabular-nums">{{ comptes_services|get_item:s }}</span></a>
+            {% else %}
+              <a class="px-3 py-1.5 max-sm:min-h-11 rounded-full text-xs font-medium border bg-white text-gray-600 border-gray-200 hover:border-gray-400 {% if comptes_services|get_item:s == 0 %}opacity-55 pointer-events-none{% endif %}" href="?q={{ q }}&dept={{ dept }}&services={% for x in services %}{{ x }},{% endfor %}{{ s }}" aria-pressed="false">{{ s }} <span class="tabular-nums">{{ comptes_services|get_item:s }}</span></a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </form>
+    <p class="text-sm font-semibold text-gray-600 mb-5 px-1" role="status">{{ total }} association{{ total|pluralize }} trouvée{{ total|pluralize }}{% if page.paginator.num_pages > 1 %} — page {{ page.number }} / {{ page.paginator.num_pages }}{% endif %}</p>
+    <div class="space-y-4">
+    {% for a in associations %}
+      <article class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md hover:border-emerald-200 hover:-translate-y-0.5 transition-all duration-200 p-6">
+        <a class="block text-inherit no-underline" href="/association/{{ a.id }}">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-white text-sm shrink-0 avatar-asso" aria-hidden="true">{{ a.nom|initiales_structure }}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-3 flex-wrap mb-1">
+                <h2 class="font-black text-gray-900 text-lg leading-tight">{{ a.nom }}</h2>
+                <span class="text-xs font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg shrink-0">{{ a.departement }}</span>
+              </div>
+              <p class="text-gray-600 text-sm mb-3">{% if a.ville %}{{ a.ville }} · {% endif %}{{ a.type_association }}</p>
+              {% if a.services %}
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  {% for service in a.services|services_liste|slice:":4" %}<span class="px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-full">{{ service }}</span>{% endfor %}
+                </div>
+              {% endif %}
+              {% if a.age_public %}<p class="text-sm text-gray-600 mb-2"><strong>Public :</strong> {{ a.age_public }}</p>{% endif %}
+              {% if a.description %}<p class="text-sm text-gray-600 line-clamp-3">{{ a.description }}</p>{% endif %}
+              <p class="text-xs text-gray-600 mt-3">Voir la fiche →</p>
+            </div>
+          </div>
+        </a>
+        {% if a.telephone or a.email or a.site_web %}
+          <div class="flex flex-wrap gap-3 mt-4 pt-4 border-t border-gray-100 text-sm">
+            {% if a.email %}<a href="mailto:{{ a.email }}" class="text-indigo-700">✉️ {{ a.email }}</a>{% endif %}
+            {% if a.telephone %}<a href="{{ a.telephone|telephone_href }}" class="text-indigo-700">📞 {{ a.telephone|telephone_affiche }}</a>{% endif %}
+            {% if a.site_web|lien_http %}<a href="{{ a.site_web|lien_http }}" rel="noopener noreferrer" class="text-indigo-700">Site web</a>{% endif %}
+          </div>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="text-center py-16 text-gray-600 space-y-4">
+        <p class="font-semibold text-gray-800">Aucune association pour ces critères.</p>
+        <div class="flex flex-wrap gap-3 justify-center">
+          <a class="inline-flex px-4 py-2 text-sm font-semibold text-indigo-700 border border-indigo-100 bg-indigo-50 rounded-xl" href="/associations">Effacer les filtres</a>
+          <a class="inline-flex px-4 py-2 text-sm font-semibold border border-gray-200 rounded-xl text-gray-800" href="/cra">Voir les CRA</a>
+          <a class="inline-flex px-4 py-2 text-sm font-semibold bg-gray-900 text-white rounded-xl" href="/associations/suggerer">Suggérer une association</a>
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+    {% if page.has_other_pages %}
+      <nav class="flex items-center justify-center gap-2 mt-8" aria-label="Pagination">
+        {% if page.has_previous %}<a class="px-3 py-1.5 border border-gray-200 rounded-lg text-sm font-medium text-gray-600" href="?q={{ q }}&dept={{ dept }}&services={{ services|join:',' }}&page={{ page.previous_page_number }}">← Précédent</a>{% endif %}
+        <span class="min-w-11 min-h-11 w-11 h-11 rounded-lg text-sm font-semibold border bg-gray-900 text-white border-gray-900 inline-flex items-center justify-center" aria-current="page">{{ page.number }}</span>
+        {% if page.has_next %}<a class="px-3 py-1.5 border border-gray-200 rounded-lg text-sm font-medium text-gray-600" href="?q={{ q }}&dept={{ dept }}&services={{ services|join:',' }}&page={{ page.next_page_number }}">Suivant →</a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

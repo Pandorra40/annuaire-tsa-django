@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load liens affichage %}
+{% block content %}
+<section class="relative overflow-hidden py-14 hero-degrade hero-accueil">
+  <div class="absolute top-0 left-0 right-0 h-1 filet-arc"></div>
+  <div class="absolute inset-0 pointer-events-none hero-points-fiche"></div>
+  <div class="relative max-w-4xl mx-auto px-6">
+    <p class="mb-8"><a href="/" class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-900 text-sm font-medium">← Retour à l'annuaire</a></p>
+    <div class="flex items-start gap-6">
+      <div class="w-20 h-20 rounded-2xl flex items-center justify-center font-black text-white text-2xl shrink-0 shadow-lg avatar-praticien" aria-hidden="true">{{ praticien.nom|initiales }}</div>
+      <div class="flex-1">
+        <div class="flex items-center gap-3 flex-wrap mb-2">
+          <h1 class="text-3xl font-black text-gray-900">{{ praticien.nom }}</h1>
+          {% if praticien.created_at|est_nouveau %}<span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200">● Nouveau</span>{% endif %}
+        </div>
+        <p class="text-gray-500 text-lg mb-4">
+          {{ praticien.type }} · {{ praticien.ville }}{% if praticien.ville2 %} + {{ praticien.ville2 }}{% endif %}
+          <a href="/departement/{{ praticien.departement }}" class="hover:text-indigo-600">({{ praticien.departement }})</a>
+        </p>
+        <div class="flex flex-wrap gap-2">
+          {% for age in praticien.ages_liste %}<span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-sm font-medium rounded-full border border-indigo-200">{{ age }}</span>{% endfor %}
+          {% if praticien.fait_bilans == 1 %}<span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-sm font-semibold rounded-full border border-emerald-200">Réalise des bilans</span>{% endif %}
+          {% if praticien.fait_bilans == 0 %}<span class="px-3 py-1 bg-gray-100 text-gray-600 text-sm font-medium rounded-full border border-gray-200">Ne réalise pas de bilans</span>{% endif %}
+          {% if praticien.teleconsultation %}<span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-sm font-medium rounded-full border border-emerald-200">Téléconsultation</span>{% endif %}
+          {% if praticien.delai %}<span class="px-3 py-1 text-sm font-medium rounded-full border {% if praticien.delai|delai_court %}bg-emerald-100 text-emerald-700 border-emerald-200{% else %}bg-amber-100 text-amber-700 border-amber-200{% endif %}">Délai : {{ praticien.delai }}</span>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bg-gray-50 py-10">
+  <div class="max-w-4xl mx-auto px-6 space-y-5">
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+      <h2 class="font-bold text-gray-900 mb-4 flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-indigo-100 flex items-center justify-center text-base" aria-hidden="true">📞</span>
+        Contact
+      </h2>
+      {% if praticien.telephone %}
+        <a href="{{ praticien.telephone|telephone_href }}" class="flex items-center gap-3 text-indigo-600 font-semibold hover:text-indigo-700 transition-colors mb-3">
+          <span class="w-9 h-9 rounded-xl bg-indigo-50 flex items-center justify-center text-sm" aria-hidden="true">📞</span>
+          <span class="tabular-nums">{{ praticien.telephone|telephone_affiche }}</span>
+        </a>
+      {% else %}
+        <p class="text-sm text-gray-500 mb-3">Téléphone non renseigné</p>
+      {% endif %}
+      {% if praticien.site_web|lien_http %}
+        <a href="{{ praticien.site_web|lien_http }}" target="_blank" rel="noopener noreferrer" class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-indigo-600 hover:text-indigo-700 transition-colors text-sm">
+          <span class="inline-flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-indigo-50 flex items-center justify-center text-sm shrink-0" aria-hidden="true">🔗</span>
+            Site web / prise de rendez-vous
+          </span>
+          <span class="break-all text-gray-500 sm:ml-0 pl-12 sm:pl-0">{{ praticien.site_web|sans_protocole }}</span>
+        </a>
+      {% endif %}
+      {% if praticien.adeli %}
+        <div class="flex items-center gap-3 text-gray-500 text-sm mt-3">
+          <span class="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center text-sm" aria-hidden="true">🪪</span>
+          <span>{{ praticien.adeli|libelle_identifiant:praticien.type }} : {{ praticien.adeli }}</span>
+        </div>
+      {% endif %}
+      <p class="text-xs text-gray-500 leading-relaxed mt-4 pt-4 border-t border-gray-100">Fiche publiée le {{ praticien.created_at|date:"d/m/Y" }}. Les informations sont vérifiées au moment de la publication. Les disponibilités et les tarifs peuvent avoir changé depuis : confirmez-les auprès du praticien avant de vous déplacer.</p>
+      {% if contact_form %}
+        <details class="contact-praticien border-t border-gray-100 mt-4 pt-4"{% if contact_form.errors %} open{% endif %}>
+          <summary class="block w-full py-2.5 border-2 border-indigo-200 text-indigo-700 rounded-xl font-semibold text-sm hover:bg-indigo-50 transition-colors text-center">✉️ Écrire à ce praticien</summary>
+          <form method="post" action="/praticien/{{ praticien.id }}/contact" class="space-y-3">
+            {% csrf_token %}
+            {{ contact_form.jeton_temps }}
+            <p class="text-xs text-gray-500 leading-relaxed">Pas besoin d’appeler : votre message lui parvient par email, et sa réponse arrivera dans votre boîte.</p>
+            {% if contact_form.non_field_errors %}
+              <div class="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl p-3" role="alert">{{ contact_form.non_field_errors }}</div>
+            {% endif %}
+            <div>
+              <label for="{{ contact_form.nom.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">{{ contact_form.nom.label }}</label>
+              {{ contact_form.nom }}
+              {{ contact_form.nom.errors }}
+            </div>
+            <div>
+              <label for="{{ contact_form.email.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">{{ contact_form.email.label }}</label>
+              {{ contact_form.email }}
+              {{ contact_form.email.errors }}
+            </div>
+            <div>
+              <label for="{{ contact_form.message.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">{{ contact_form.message.label }}</label>
+              {{ contact_form.message }}
+              {{ contact_form.message.errors }}
+            </div>
+            <div class="absolute -left-[9999px]" aria-hidden="true">
+              <label for="{{ contact_form.adresse_complement.id_for_label }}">Ne pas remplir</label>
+              {{ contact_form.adresse_complement }}
+            </div>
+            <label class="flex items-start gap-2 text-xs text-gray-600 leading-relaxed cursor-pointer">
+              {{ contact_form.consentement }}
+              <span>{{ contact_form.consentement.label }}</span>
+            </label>
+            {{ contact_form.consentement.errors }}
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button type="button" data-contact-fermer class="w-full sm:w-auto px-4 py-2.5 border border-gray-200 text-gray-700 rounded-xl font-semibold text-sm hover:bg-gray-50 transition-colors">Annuler</button>
+              <button type="submit" class="w-full flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm transition-colors">Envoyer le message →</button>
+            </div>
+            <p class="text-xs text-gray-500 leading-relaxed">Votre message est transmis directement à ce praticien. Il n’est lu par personne d’autre et n’est conservé nulle part — ni sur le site, ni par son éditeur. <a href="/mentions" class="underline hover:text-gray-700">En savoir plus</a></p>
+          </form>
+        </details>
+      {% endif %}
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+      <h2 class="font-bold text-gray-900 mb-4 flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-indigo-100 flex items-center justify-center text-base" aria-hidden="true">📍</span>
+        Localisation
+      </h2>
+      <div class="grid gap-4 {% if praticien.ville2 %}sm:grid-cols-2{% endif %}">
+        <div>
+          {% if praticien.ville2 %}<p class="text-sm text-gray-500">Lieu 1</p>{% endif %}
+          <p>{% if praticien.adresse %}{{ praticien.adresse }}, {% endif %}{{ praticien.ville }} ({{ praticien.departement }})</p>
+          <p class="mt-2"><a href="/ville/{{ praticien.slug_villes.0 }}" class="text-sm text-indigo-600">Voir les praticiens à {{ praticien.ville }} →</a></p>
+          <p><a href="/departement/{{ praticien.departement }}" class="text-sm text-indigo-600">Voir tous les praticiens du {{ praticien.departement }} →</a></p>
+        </div>
+        {% if praticien.ville2 or praticien.departement2 %}
+        <div>
+          <p class="text-sm text-gray-500">Lieu 2</p>
+          <p>{% if praticien.adresse2 %}{{ praticien.adresse2 }}, {% endif %}{{ praticien.ville2 }} {% if praticien.departement2 %}({{ praticien.departement2 }}){% endif %}</p>
+          {% if praticien.departement2 and praticien.departement2 != praticien.departement %}
+            <p class="mt-2"><a href="/departement/{{ praticien.departement2 }}" class="text-sm text-indigo-600">Voir tous les praticiens du {{ praticien.departement2 }} →</a></p>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% if praticien.types_intervention or praticien.tarifs or praticien.bilans or praticien.formations or praticien.experience or praticien.modalites or praticien.autres_infos %}
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+      <h2 class="font-bold text-gray-900 mb-4">Informations complémentaires</h2>
+      {% if praticien.types_intervention %}<div class="grid gap-1 sm:grid-cols-[12rem_1fr] py-3 border-t border-gray-100"><strong>Types d'intervention</strong><p class="whitespace-pre-wrap text-gray-700">{{ praticien.types_intervention }}</p></div>{% endif %}
+      {% if praticien.tarifs %}<div class="grid gap-1 sm:grid-cols-[12rem_1fr] py-3 border-t border-gray-100"><strong>Tarifs</strong><p class="whitespace-pre-wrap text-gray-700">{{ praticien.tarifs }}</p></div>{% endif %}
+      {% if praticien.bilans %}<div class="grid gap-1 sm:grid-cols-[12rem_1fr] py-3 border-t border-gray-100"><strong>Bilans</strong><p class="whitespace-pre-wrap text-gray-700">{{ praticien.bilans }}</p></div>{% endif %}
+      {% if praticien.formations %}<div class="grid gap-1 sm:grid-cols-[12rem_1fr] py-3 border-t border-gray-100"><strong>Formations complémentaires</strong><p class="whitespace-pre-wrap text-gray-700">{{ praticien.formations }}</p></div>{% endif %}
+      {% if praticien.experience %}<div class="grid gap-1 sm:grid-cols-[12rem_1fr] py-3 border-t border-gray-100"><strong>Expérience</strong><p class="whitespace-pre-wrap text-gray-700">{{ praticien.experience }}</p></div>{% endif %}
+      {% if praticien.modalites %}<div class="grid gap-1 sm:grid-cols-[12rem_1fr] py-3 border-t border-gray-100"><strong>Modalités</strong><p class="whitespace-pre-wrap text-gray-700">{{ praticien.modalites }}</p></div>{% endif %}
+      {% if praticien.autres_infos %}<p class="whitespace-pre-wrap text-gray-700 pt-3 border-t border-gray-100">{{ praticien.autres_infos }}</p>{% endif %}
+    </div>
+    {% endif %}
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="font-bold text-gray-900 text-lg mb-4 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-emerald-100 flex items-center justify-center text-base" aria-hidden="true">👥</span>
+          Confirmations
+        </h2>
+        {% if praticien.confirmations %}
+          <div class="flex items-center gap-4 mb-4">
+            <div class="text-4xl font-black text-emerald-600 tabular-nums">{{ praticien.confirmations }}</div>
+            <div>
+              <div class="font-semibold text-gray-900">confirmation{{ praticien.confirmations|pluralize }}</div>
+              <div class="text-sm text-gray-500">Des familles ont vérifié cette fiche</div>
+            </div>
+          </div>
+        {% else %}
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">Pas encore de confirmation — c’est fréquent sur les fiches récentes. Si vous connaissez ce praticien, confirmer la fiche aide les familles suivantes.</p>
+        {% endif %}
+        <form method="post" action="/praticien/{{ praticien.id }}/confirmer">
+          {% csrf_token %}
+          <button type="submit" class="w-full py-2.5 border-2 border-emerald-200 text-emerald-700 rounded-xl font-semibold text-sm hover:bg-emerald-50 transition-colors">✓ Confirmer cette fiche</button>
+        </form>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="font-bold text-gray-900 mb-4 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center text-base" aria-hidden="true">🚩</span>
+          Cette fiche est-elle exacte ?
+        </h2>
+        <p class="font-semibold text-gray-900 text-sm mb-2">Vous consultez cette fiche ?</p>
+        <p class="text-sm text-gray-600 leading-relaxed mb-3">Une information vous semble inexacte ou obsolète ?</p>
+        <a href="/signaler?id={{ praticien.id }}" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 text-amber-900 text-sm font-semibold hover:bg-amber-100 transition-colors">Signaler une erreur</a>
+        <div class="border-t border-gray-100 mt-5 pt-5">
+          <p class="font-semibold text-gray-900 text-sm mb-2">Vous êtes ce praticien ?</p>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">Cette fiche vous concerne et reste modifiable à tout moment. Vous n’avez pas besoin de joindre de pièce : la demande est vérifiée par l’équipe avant publication du changement.</p>
+          <div class="space-y-2">
+            <a href="/signaler?id={{ praticien.id }}&motif=correction" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-indigo-200 text-indigo-700 text-sm font-semibold hover:bg-indigo-50 transition-colors">Corriger mes informations</a>
+            <a href="/signaler?id={{ praticien.id }}&motif=retrait" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-medium hover:bg-gray-50 transition-colors">Retirer ma fiche</a>
+          </div>
+          <p class="text-xs text-gray-500 mt-3 text-center">
+            <a href="/donnees-praticiens" class="hover:text-gray-600 underline">D'où viennent ces informations et quels sont vos droits</a>
+          </p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="font-bold text-gray-900 mb-4 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-sky-100 flex items-center justify-center text-base" aria-hidden="true">🔗</span>
+          Partager
+        </h2>
+        <div class="flex items-center gap-3">
+          <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" aria-label="Partager sur Facebook" title="Partager sur Facebook" class="w-11 h-11 rounded-xl bg-[#1877F2] text-white flex items-center justify-center hover:opacity-90 transition-opacity">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v3H6v4h3v8h4v-8h3.2L17 12h-4V9c0-.6.4-1 1-1z"/></svg>
+          </a>
+          <button type="button" data-copier-lien aria-label="Copier le lien de la fiche" title="Copier le lien" class="flex-1 h-11 rounded-xl border border-gray-200 text-gray-600 text-sm font-medium flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors">Copier le lien</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

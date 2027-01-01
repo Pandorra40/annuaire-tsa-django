@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% load liens affichage %}
+{% block content %}
+<section class="relative overflow-hidden py-20 text-center hero-degrade hero-cra">
+  <div class="absolute top-0 left-0 right-0 h-1 filet-arc"></div>
+  <div class="absolute inset-0 pointer-events-none hero-points-cra"></div>
+  <div class="relative max-w-4xl mx-auto px-6">
+    <div class="inline-flex items-center gap-2 bg-white border border-gray-200 shadow-sm rounded-full px-4 py-1.5 text-gray-700 text-sm font-medium mb-8">
+      <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse inline-block"></span>
+      {{ total_centres }} centres ressources référencés
+    </div>
+    <h1 class="text-5xl sm:text-6xl font-black text-gray-900 mb-5 tracking-tight leading-tight">
+      Centres Ressources<br>
+      <span class="text-degrade-hero">Autisme en France</span>
+    </h1>
+    <p class="text-gray-700 text-lg max-w-2xl mx-auto leading-relaxed">
+      Les CRA accompagnent les personnes concernées, leurs proches et les professionnels. Comprenez le parcours de diagnostic et trouvez le centre de votre région.
+    </p>
+    <a href="#centres" class="inline-flex items-center gap-2 px-6 py-3 mt-8 bg-gray-900 text-white font-semibold rounded-xl hover:bg-gray-700 transition-colors">
+      Trouver un centre →
+    </a>
+  </div>
+</section>
+
+<section class="bg-white py-16">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-black text-gray-900 mb-3 tracking-tight">Le parcours de diagnostic</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        Depuis la Stratégie nationale pour l'autisme, le repérage et le diagnostic s'organisent en trois niveaux, selon la complexité de la situation.
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3 mb-8">
+      <div class="relative rounded-2xl border-2 bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-200 border-emerald-200">
+        <div class="absolute inset-0 rounded-2xl pointer-events-none halo-emerald"></div>
+        <div class="relative">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl text-white font-black text-lg flex items-center justify-center shrink-0 bg-emerald-500">1</span>
+            <span class="text-2xl" aria-hidden="true">👀</span>
+          </div>
+          <h3 class="font-black text-gray-900 text-lg leading-tight">Premières lignes</h3>
+          <p class="text-sm font-semibold mb-3 text-emerald-700">Le réseau d'alerte</p>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">Repérer les premiers signes qui interrogent et orienter vers une évaluation.</p>
+          <ul class="space-y-2">
+            <li class="text-xs text-gray-600 leading-relaxed pl-4 relative"><span class="absolute left-0 top-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Petite enfance : crèches, assistantes maternelles, ATSEM</li>
+            <li class="text-xs text-gray-600 leading-relaxed pl-4 relative"><span class="absolute left-0 top-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Éducation nationale : enseignants, psychologues et médecins scolaires</li>
+            <li class="text-xs text-gray-600 leading-relaxed pl-4 relative"><span class="absolute left-0 top-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Médecine de ville : généralistes, pédiatres, orthophonistes, psychomotriciens</li>
+          </ul>
+        </div>
+      </div>
+      <div class="relative rounded-2xl border-2 bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-200 border-sky-200">
+        <div class="absolute inset-0 rounded-2xl pointer-events-none halo-sky"></div>
+        <div class="relative">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl text-white font-black text-lg flex items-center justify-center shrink-0 bg-sky-500">2</span>
+            <span class="text-2xl" aria-hidden="true">🔍</span>
+          </div>
+          <h3 class="font-black text-gray-900 text-lg leading-tight">Deuxièmes lignes</h3>
+          <p class="text-sm font-semibold mb-3 text-sky-700">Le diagnostic</p>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">Poser le diagnostic dans les situations dites simples, en équipe pluridisciplinaire.</p>
+          <ul class="space-y-2">
+            <li class="text-xs text-gray-600 leading-relaxed pl-4 relative"><span class="absolute left-0 top-1.5 w-1.5 h-1.5 rounded-full bg-sky-500"></span>Services hospitaliers de pédiatrie et pédopsychiatrie</li>
+            <li class="text-xs text-gray-600 leading-relaxed pl-4 relative"><span class="absolute left-0 top-1.5 w-1.5 h-1.5 rounded-full bg-sky-500"></span>Équipes des CMP, CMPP, CAMSP et SAMSAH</li>
+            <li class="text-xs text-gray-600 leading-relaxed pl-4 relative"><span class="absolute left-0 top-1.5 w-1.5 h-1.5 rounded-full bg-sky-500"></span>Professionnels libéraux coordonnés par un médecin</li>
+          </ul>
+        </div>
+      </div>
+      <div class="relative rounded-2xl border-2 bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-200 border-violet-200">
+        <div class="absolute inset-0 rounded-2xl pointer-events-none halo-violet"></div>
+        <div class="relative">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl text-white font-black text-lg flex items-center justify-center shrink-0 bg-violet-500">3</span>
+            <span class="text-2xl" aria-hidden="true">🧩</span>
+          </div>
+          <h3 class="font-black text-gray-900 text-lg leading-tight">Troisièmes lignes</h3>
+          <p class="text-sm font-semibold mb-3 text-violet-700">Les situations complexes</p>
+          <p class="text-sm text-gray-600 leading-relaxed mb-4">Apporter un avis spécialisé quand le diagnostic est difficile ou fait débat.</p>
+          <ul class="space-y-2">
+            <li class="text-xs text-gray-600 leading-relaxed pl-4 relative"><span class="absolute left-0 top-1.5 w-1.5 h-1.5 rounded-full bg-violet-500"></span>Centres Ressources Autisme (CRA)</li>
+            <li class="text-xs text-gray-600 leading-relaxed pl-4 relative"><span class="absolute left-0 top-1.5 w-1.5 h-1.5 rounded-full bg-violet-500"></span>Unités d'Évaluation Diagnostique (UEDE, UEDA)</li>
+            <li class="text-xs text-gray-600 leading-relaxed pl-4 relative"><span class="absolute left-0 top-1.5 w-1.5 h-1.5 rounded-full bg-violet-500"></span>Centres hospitaliers spécialisés</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 mb-8">
+      <div class="rounded-2xl border border-gray-200 bg-gray-50 p-6">
+        <h3 class="font-black text-gray-900 mb-2 flex items-center gap-2"><span class="text-xl" aria-hidden="true">🏥</span> Les EDAP</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Les <strong>Équipes Diagnostic Autisme de Proximité</strong> assurent les évaluations diagnostiques des enfants et adolescents présentant des écarts de développement évoquant un TSA. Elles sont réparties sur le territoire, au plus près des familles.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-gray-200 bg-gray-50 p-6">
+        <h3 class="font-black text-gray-900 mb-2 flex items-center gap-2"><span class="text-xl" aria-hidden="true">🧭</span> Les PCO</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Les <strong>Plateformes de Coordination et d'Orientation</strong> s'adressent aux enfants repérés mais qui ne bénéficient pas encore d'un accompagnement, ou dont les droits MDPH ne sont pas ouverts. Elles coordonnent les premiers soutiens.
+        </p>
+      </div>
+    </div>
+
+    <details class="rounded-2xl border border-gray-200 bg-white p-5">
+      <summary class="font-semibold text-gray-900 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 rounded">
+        Petit glossaire des sigles du parcours
+      </summary>
+      <dl class="mt-4 space-y-3 text-sm text-gray-600 leading-relaxed">
+        <div><dt class="font-semibold text-gray-900 inline">CMP / CMPP</dt> — <dd class="inline">Centre médico-psychologique / médico-psycho-pédagogique (suivi pluridisciplinaire de proximité).</dd></div>
+        <div><dt class="font-semibold text-gray-900 inline">CAMSP</dt> — <dd class="inline">Centre d’action médico-sociale précoce (enfants de 0 à 6 ans).</dd></div>
+        <div><dt class="font-semibold text-gray-900 inline">SAMSAH</dt> — <dd class="inline">Service d’accompagnement médico-social pour adultes handicapés.</dd></div>
+        <div><dt class="font-semibold text-gray-900 inline">UEDE / UEDA</dt> — <dd class="inline">Unités d’évaluation diagnostique (enfants / adultes) pour les situations complexes.</dd></div>
+        <div><dt class="font-semibold text-gray-900 inline">MDPH</dt> — <dd class="inline">Maison départementale des personnes handicapées (droits et prestations).</dd></div>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section id="centres" class="bg-gray-50 py-12 scroll-mt-20">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-2xl font-black text-gray-900 mb-6 tracking-tight">Trouver un centre</h2>
+    <form class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 mb-8" method="get" data-cra>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="flex-1 relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-base pointer-events-none" aria-hidden="true">🔍</span>
+          <input id="q" type="search" name="q" value="{{ q }}" placeholder="Région, ville, département…" aria-label="Rechercher un centre par région, ville ou département" class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl text-base outline-none focus:border-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 bg-gray-50 text-gray-900 transition-all">
+        </div>
+        <select id="cat" name="cat" aria-label="Filtrer par catégorie de centre" class="w-full sm:w-64 px-4 py-3 border border-gray-200 rounded-xl text-base outline-none focus:border-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 bg-gray-50 text-gray-900 transition-all">
+          <option value="CRA" {% if cat == "CRA" %}selected{% endif %}>Centres Ressources Autisme</option>
+          <option value="IntimAgir" {% if cat == "IntimAgir" %}selected{% endif %}>IntimAgir</option>
+          <option value="Autre" {% if cat == "Autre" %}selected{% endif %}>Spécialisés</option>
+          <option value="tous" {% if cat == "tous" %}selected{% endif %}>Tous les centres</option>
+        </select>
+      </div>
+      <input type="hidden" name="region" value="{{ region }}" data-cra-region>
+      <p class="text-sm text-gray-600 leading-relaxed mt-4 pt-4 border-t border-gray-100 {% if cat != "IntimAgir" %}hidden{% endif %}" data-intimagir>{{ description_intimagir }}</p>
+      <div class="mt-5 pt-5 border-t border-gray-100">
+        <p class="text-sm font-semibold text-gray-800 mb-3">Votre région</p>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par région">
+          {% for r in boutons_region %}
+            <button type="submit" name="region" value="{% if region != r.nom %}{{ r.nom }}{% endif %}" data-region="{{ r.nom }}" data-cats="{{ r.cats }}" aria-pressed="{% if region == r.nom %}true{% else %}false{% endif %}" class="px-3 py-2 min-h-11 inline-flex items-center rounded-xl text-sm font-medium border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 {% if not r.visible %}hidden{% endif %} {% if region == r.nom %}bg-gray-900 text-white border-gray-900{% else %}bg-white text-gray-700 border-gray-200 hover:border-gray-400{% endif %}">{{ r.nom }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      <noscript><button type="submit" class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-700 transition-colors">Rechercher</button></noscript>
+    </form>
+
+    <p class="text-sm font-semibold text-gray-600 mb-5 px-1 {% if not liste_prete %}hidden{% endif %}" data-cra-compte>
+      {{ total_filtres }} centre{{ total_filtres|pluralize }} trouvé{{ total_filtres|pluralize }}{% if region %} en {{ region }}{% endif %}
+    </p>
+
+    <div class="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-12 text-center text-gray-600 space-y-2 {% if liste_prete %}hidden{% endif %}" data-cra-invite>
+      <p class="font-semibold text-gray-900">Choisissez votre région</p>
+      <p class="text-sm leading-relaxed max-w-md mx-auto">
+        Ou tapez une ville / un département dans la recherche — on évite d’afficher les {{ total_centres }} centres d’un coup.
+      </p>
+    </div>
+    <div class="text-center py-16 text-gray-500 space-y-4 {% if not liste_prete or total_filtres %}hidden{% endif %}" data-cra-vide>
+      <p>Aucun centre pour ces critères.</p>
+      <a href="/cra" class="inline-flex px-4 py-2 text-sm font-semibold text-indigo-700 underline underline-offset-2 hover:text-indigo-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 rounded">Effacer les filtres</a>
+    </div>
+    <div class="space-y-10 {% if not liste_prete or not total_filtres %}hidden{% endif %}" data-cra-liste>
+        {% for region_nom, centres in groupes.items %}
+          <div data-cra-groupe="{{ region_nom }}">
+            <h3 class="text-sm font-black text-gray-500 uppercase tracking-wider mb-4 px-1">{{ region_nom }}</h3>
+            <div class="space-y-4">
+              {% for c in centres %}
+                <article class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-200 p-6 {% if not c.visible %}hidden{% endif %}" data-centre data-region="{{ c.region }}" data-categorie="{{ c.categorie }}" data-recherche="{{ c.recherche }}">
+                  <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-white text-xs shrink-0 {% if c.categorie == "IntimAgir" %}avatar-intimagir{% elif c.categorie == "National" %}avatar-national{% elif c.categorie == "CRA" %}avatar-cra{% else %}avatar-specialise{% endif %}">
+                      {{ c.nom|initiales_structure }}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-start justify-between gap-3 flex-wrap mb-2">
+                        <h4 class="font-black text-gray-900 text-lg leading-tight">{{ c.nom }}</h4>
+                        {% if c.categorie != "CRA" %}
+                          <span class="text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 {% if c.categorie == "National" %}bg-sky-50 text-sky-700{% elif c.categorie == "IntimAgir" %}bg-pink-50 text-pink-700{% else %}bg-amber-50 text-amber-700{% endif %}">{% if c.categorie == "National" %}National{% elif c.categorie == "IntimAgir" %}IntimAgir{% else %}Spécialisé{% endif %}</span>
+                        {% endif %}
+                      </div>
+                      {% if c.departements %}
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                          {% for dept in c.departements %}
+                            <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-semibold rounded-md">{{ dept }}</span>
+                          {% endfor %}
+                        </div>
+                      {% endif %}
+                      {% if c.specialisation %}<p class="text-sm text-gray-600 leading-relaxed mb-3">{{ c.specialisation }}</p>{% endif %}
+                      {% if c.publicConcerne %}<p class="text-xs text-gray-500 mb-2"><span class="font-semibold">Public :</span> {{ c.publicConcerne }}</p>{% endif %}
+                      {% if c.adresse %}<p class="text-xs text-gray-500 mb-2"><span class="font-semibold">Adresse :</span> {{ c.adresse }}{% if c.ville %}, {{ c.codePostal }} {{ c.ville }}{% endif %}</p>{% endif %}
+                      {% if c.horaires %}<p class="text-xs text-gray-500 leading-relaxed mb-3"><span class="font-semibold">À savoir :</span> {{ c.horaires }}</p>{% endif %}
+                      <div class="flex flex-wrap gap-3 pt-4 border-t border-gray-100">
+                        {% if c.telephone %}<a href="{{ c.telephone|telephone_href }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors">📞 {{ c.telephone|telephone_affiche }}</a>{% endif %}
+                        {% if c.email %}<a href="mailto:{{ c.email }}" class="inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-gray-900 transition-colors min-w-0">✉️ <span class="truncate max-w-[220px]">{{ c.email }}</span></a>{% endif %}
+                        {% if c.siteWeb|lien_http %}<a href="{{ c.siteWeb|lien_http }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm text-indigo-600 hover:text-indigo-700 transition-colors">🔗 Site web</a>{% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+    </div>
+
+    <p class="text-xs text-gray-500 text-center mt-10 leading-relaxed">
+      Sources : annuaire des ressources
+      <a href="https://www.autismeinfoservice.fr" target="_blank" rel="noopener" class="text-indigo-500 hover:text-indigo-700 underline">Autisme et TND Info Service</a>
+      et Groupement National des Centres Ressources Autisme.<br>
+      Une information est inexacte ? <a href="/contact" class="text-indigo-500 hover:text-indigo-700 underline">Signalez-le nous</a>.
+    </p>
+  </div>
+</section>
+{% endblock %}

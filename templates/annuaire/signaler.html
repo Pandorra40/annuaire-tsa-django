@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="relative overflow-hidden py-16 hero-degrade hero-accueil">
+  <div class="absolute top-0 left-0 right-0 h-1 filet-arc"></div>
+  <div class="absolute inset-0 pointer-events-none hero-points"></div>
+  <div class="relative max-w-3xl mx-auto px-6">
+    <a href="{% if cible_id %}{% if asso %}/association/{{ cible_id }}{% else %}/praticien/{{ cible_id }}{% endif %}{% else %}/{% endif %}" class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-900 text-sm mb-6 transition-colors font-medium">
+      ← {% if cible_id %}Retour à la fiche{% else %}Retour à l'annuaire{% endif %}
+    </a>
+    <h1 class="text-4xl sm:text-5xl font-black text-gray-900 mb-3 tracking-tight">Signaler une erreur</h1>
+    <p class="text-gray-500 text-lg max-w-2xl">Aidez-nous à maintenir l'annuaire à jour en signalant les informations incorrectes.</p>
+  </div>
+</section>
+
+{% if ok %}
+<section class="bg-gray-50 py-20">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <div class="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-5 text-3xl" aria-hidden="true">✅</div>
+    <h2 class="text-2xl font-bold mb-3 text-gray-900">{% if retrait_ok %}Demande de retrait enregistrée{% else %}Signalement envoyé{% endif %}</h2>
+    <p class="text-gray-500 mb-8">
+      {% if retrait_ok %}
+        Votre fiche sera retirée dans les meilleurs délais, et au plus tard sous un mois. Vous pouvez écrire à annuaire.tsa@gmail.com si vous souhaitez une confirmation.
+      {% else %}
+        Merci pour votre contribution. La fiche sera vérifiée rapidement.
+      {% endif %}
+    </p>
+    <a href="/" class="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 text-gray-700 rounded-xl text-sm font-semibold hover:bg-gray-50 transition-colors">← Retour à l'annuaire</a>
+  </div>
+</section>
+{% else %}
+<section class="bg-gray-50 min-h-screen py-12">
+  <div class="max-w-3xl mx-auto px-6 space-y-5">
+    {% if form.non_field_errors %}
+      <div class="bg-red-50 border border-red-200 rounded-2xl p-4 text-sm text-red-700" role="alert">⚠️ {{ form.non_field_errors }}</div>
+    {% endif %}
+    <form method="post" class="form-signaler space-y-5" novalidate data-signaler data-motif-correction="{{ motif_correction }}" data-motif-retrait="{{ motif_retrait }}">
+      {% csrf_token %}
+      <input type="hidden" name="id" value="{{ cible_id }}">
+      {% if asso %}<input type="hidden" name="type" value="association">{% endif %}
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="font-bold text-gray-900 text-lg mb-5 flex items-center gap-3 pb-4 border-b border-gray-100">
+          <span class="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center text-base" aria-hidden="true">🚩</span>
+          <span data-titre-signalement>{% if demande_correction %}Votre demande de correction{% else %}Détails du signalement{% endif %}</span>
+        </h2>
+        <div class="space-y-5">
+          <div>
+            <label for="{{ form.motif.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Motif *</label>
+            {{ form.motif }}
+            {{ form.motif.errors }}
+          </div>
+
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-sm text-indigo-900 leading-relaxed {% if not demande_retrait %}hidden{% endif %}" data-bloc-retrait>
+            Votre fiche sera retirée dans les meilleurs délais, et au plus tard sous un
+            mois, sans que vous ayez à vous justifier. Aucune donnée vous concernant ne
+            sera conservée.
+            <br><br>
+            Si vous préférez une confirmation écrite, écrivez plutôt à
+            <a href="mailto:annuaire.tsa@gmail.com?subject=Retrait%20de%20ma%20fiche" class="font-semibold underline">annuaire.tsa@gmail.com</a>.
+            <a href="/donnees-praticiens" class="font-semibold underline">En savoir plus sur vos droits →</a>
+          </div>
+
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-sm text-indigo-900 leading-relaxed {% if not demande_correction %}hidden{% endif %}" data-bloc-correction-aide>
+            Indiquez simplement ce qui doit changer et ce qu'il faut mettre à la place —
+            tarif, adresse, public reçu, spécialités. Pas de pièce à joindre :
+            l’équipe vérifie la demande avant de publier le changement (sous quelques jours).
+            <br><br>
+            Vous préférez écrire ?
+            <a href="mailto:annuaire.tsa@gmail.com?subject=Correction%20de%20ma%20fiche" class="font-semibold underline">annuaire.tsa@gmail.com</a>
+          </div>
+
+          <div class="{% if not demande_correction %}hidden{% endif %}" data-bloc-correction>
+            <span class="block text-sm font-semibold text-gray-700 mb-3">Qu'est-ce qui doit changer ? *</span>
+            <div class="space-y-4">
+              {% for groupe in groupes_correction %}
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">{{ groupe.titre }}</p>
+                  <div class="flex flex-wrap gap-2">
+                    {% for champ in groupe.champs %}
+                      <label class="cursor-pointer">
+                        <input class="sr-only peer" type="checkbox" name="rubrique" value="{{ champ.cle }}" {% if champ.coche %}checked{% endif %}>
+                        <span class="inline-flex items-center px-3 py-2 min-h-11 rounded-xl text-sm font-medium border transition-colors bg-white text-gray-600 border-gray-200 hover:border-gray-400 peer-checked:bg-gray-900 peer-checked:text-white peer-checked:border-gray-900 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo-600">{{ champ.label }}</span>
+                      </label>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="mt-4 space-y-3">
+              {% for groupe in groupes_correction %}
+                {% for champ in groupe.champs %}
+                  <div class="corr-ligne">
+                    <div class="corr-panneau bg-indigo-50 border border-indigo-200 rounded-xl p-4 {% if champ.coche %}ouvert{% endif %}" data-panneau="{{ champ.cle }}">
+                      <p class="text-sm font-semibold text-indigo-900 mb-3">{{ champ.label }}</p>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <span class="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Actuellement sur la fiche</span>
+                          <p class="bg-white border border-dashed border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-600 whitespace-pre-line">{{ champ.actuelle }}</p>
+                        </div>
+                        <div>
+                          <label for="corr-{{ champ.cle }}" class="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Nouvelle valeur <span class="text-red-600">*</span></label>
+                          {% if champ.type == "select" %}
+                            <select id="corr-{{ champ.cle }}" name="corr_{{ champ.cle }}" class="w-full border border-indigo-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 bg-white text-gray-900">
+                              <option value="">— Choisir —</option>
+                              {% for opt in champ.options %}<option value="{{ opt }}" {% if champ.propose == opt %}selected{% endif %}>{{ opt }}</option>{% endfor %}
+                            </select>
+                          {% else %}
+                            <textarea id="corr-{{ champ.cle }}" name="corr_{{ champ.cle }}" rows="{{ champ.lignes|default:2 }}" placeholder="La bonne information…" class="w-full border border-indigo-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 bg-white text-gray-900 resize-y">{{ champ.propose }}</textarea>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              {% endfor %}
+            </div>
+            <p class="text-xs text-gray-500 mt-3 italic">
+              Cochez au moins une rubrique — les champs à corriger apparaîtront ici.
+            </p>
+            <div class="mt-4">
+              <label for="details-correction" class="block text-sm font-semibold text-gray-700 mb-1.5">Autre chose à signaler ? <span class="text-gray-500 font-normal">(optionnel)</span></label>
+              <textarea id="details-correction" name="detail_correction" rows="2" placeholder="Le contexte qu'aucune rubrique ci-dessus ne couvre." class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-red-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 bg-gray-50 text-gray-900 resize-y transition-all">{{ form.detail.value|default:"" }}</textarea>
+            </div>
+          </div>
+
+          <div class="{% if demande_correction %}hidden{% endif %}" data-bloc-detail>
+            <label for="{{ form.detail.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">
+              Détails <span data-detail-obligatoire {% if demande_retrait %}hidden{% endif %}>*</span>
+              <span class="text-gray-500 font-normal {% if not demande_retrait %}hidden{% endif %}" data-detail-optionnel>(optionnel)</span>
+            </label>
+            {{ form.detail }}
+            {{ form.detail.errors }}
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <h2 class="font-bold text-gray-900 text-lg mb-5 flex items-center gap-3 pb-4 border-b border-gray-100">
+          <span class="w-9 h-9 rounded-xl bg-indigo-100 flex items-center justify-center text-base" aria-hidden="true">✉️</span>
+          Comment vous répondre
+          <span class="ml-auto text-xs text-gray-500 font-normal">Optionnel</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+          <div>
+            <label for="{{ form.contact_auteur.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1.5">Votre adresse électronique</label>
+            {{ form.contact_auteur }}
+            {{ form.contact_auteur.errors }}
+          </div>
+          <p class="text-sm text-gray-600 leading-relaxed bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
+            Sans adresse, si ce signalement ne peut pas aboutir, vous ne saurez pas pourquoi
+            et je ne peux pas vous demander l'information manquante. Elle sert
+            uniquement à cet échange et n'est jamais publiée.
+          </p>
+        </div>
+      </div>
+      <div class="absolute -left-[9999px]" aria-hidden="true">
+        <label for="{{ form.adresse_complement.id_for_label }}">Ne pas remplir</label>
+        {{ form.adresse_complement }}
+      </div>
+      {{ form.jeton_temps }}
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+        <div class="flex flex-wrap items-center justify-end gap-3">
+          <a href="{% if cible_id %}{% if asso %}/association/{{ cible_id }}{% else %}/praticien/{{ cible_id }}{% endif %}{% else %}/{% endif %}" class="px-5 py-2.5 border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-50 transition-colors">Annuler</a>
+          <button type="submit" class="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition-colors">Envoyer le signalement →</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
