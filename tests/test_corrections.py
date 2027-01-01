@@ -241,7 +241,7 @@ class JournalEtReglagesTests(TestCase):
         for motif in (".impeccable/", "*.sqlite*", "*.db", "*.sql", ".env.*"):
             self.assertIn(motif, ignore)
         compose = (racine / "docker-compose.portainer.yml").read_text(encoding="utf-8")
-        self.assertIn("DJANGO_ADMIN_2FA:-1", compose)
+        self.assertIn("DJANGO_ADMIN_2FA:-0", compose)
         self.assertIn("nouveautes_bnf.sh", compose)
         self.assertIn("annuaire-tsa-django-nouveautes", compose)
 

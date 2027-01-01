@@ -204,13 +204,13 @@ Après le premier démarrage, dans le conteneur du site :
 
 ```bash
 python manage.py createsuperuser
-python manage.py activer_2fa NOM_DU_COMPTE
+python manage.py activer_2fa NOM_DU_COMPTE   # seulement si DJANGO_ADMIN_2FA=1
 python manage.py verifier_site
 ```
 
-Ajouter le secret TOTP à son application d’authentification. En cas de perte du téléphone, relancer `activer_2fa` pour ce compte : le secret est remplacé et ses sessions sont fermées.
+Si la double authentification est activée, ajouter le secret TOTP à son application d’authentification. En cas de perte du téléphone, relancer `activer_2fa` pour ce compte : le secret est remplacé et ses sessions sont fermées.
 
-Les fichiers Compose fixent le mode production, le fonctionnement derrière un proxy, la double authentification et l’envoi des courriels par SMTP. Variables à fournir :
+Les fichiers Compose fixent le mode production, le fonctionnement derrière un proxy et l’envoi des courriels par SMTP. Dans `docker-compose.portainer.yml`, la double authentification est optionnelle : elle est désactivée par défaut et s’active avec `DJANGO_ADMIN_2FA=1`. Variables à fournir :
 
 | Variable | Rôle |
 |---|---|
@@ -230,6 +230,7 @@ Variables facultatives :
 | Variable | Rôle |
 |---|---|
 | `DJANGO_ADMIN_PATH` | Chemin de l’administration (à définir explicitement) |
+| `DJANGO_ADMIN_2FA` | Double authentification de l’administration (`1` pour l’activer, `0` par défaut dans `docker-compose.portainer.yml`) |
 | `DJANGO_EMAIL_PORT` | Port du serveur SMTP |
 | `DJANGO_DEFAULT_FROM_EMAIL` | Adresse d’expédition des courriels |
 | `PUSHBULLET_TOKEN` | Jeton des notifications Pushbullet |
@@ -256,7 +257,7 @@ Restauration :
 ## Sécurité
 
 - Accès à la base via l’ORM Django ; contenu des fiches échappé par les templates
-- Administration protégée par mot de passe (Argon2), double authentification TOTP (un code ne peut pas être réutilisé) et filtrage réseau
+- Administration protégée par mot de passe (Argon2) et filtrage réseau ; double authentification TOTP optionnelle avec `DJANGO_ADMIN_2FA=1` (un code ne peut pas être réutilisé)
 - Limitation de débit sur la connexion, les codes TOTP et les formulaires publics
 - Formulaires : protection CSRF, piège à robots, délai minimum de saisie, validation des entrées ; seules les URLs HTTP et HTTPS sont acceptées
 - En-têtes : CSP, HSTS, protection contre l’intégration dans une autre page, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
