@@ -258,7 +258,7 @@ class JournalEtReglagesTests(TestCase):
             python = faux / "python"
             python.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
             sleep = faux / "sleep"
-            sleep.write_text("#!/bin/sh\nprintf 'attente\\n'\n/bin/sleep 2\n", encoding="utf-8")
+            sleep.write_text("#!/bin/sh\nprintf 'attente %s\\n' $1\n/bin/sleep 2\n", encoding="utf-8")
             python.chmod(python.stat().st_mode | stat.S_IEXEC)
             sleep.chmod(sleep.stat().st_mode | stat.S_IEXEC)
             env = os.environ.copy()
@@ -279,4 +279,22 @@ class JournalEtReglagesTests(TestCase):
             else:
                 self.fail("La boucle BnF s'est arrêtée après un échec.")
         self.assertIn("Échec de actualiser_nouveautes_bnf", erreurs)
-        self.assertIn("attente", sortie)
+        self.assertIn("attente 3600", sortie)
+
+
+class EmailEtNouveautesTests(TestCase):
+    def test_email_valide(self):
+        from annuaire.texte import email_valide
+
+        self.assertTrue(email_valide("parent@example.org"))
+        self.assertTrue(email_valide("parent@sous.example.org"))
+        self.assertFalse(email_valide("parent@example"))
+        self.assertFalse(email_valide("a@" + "a." * 200 + "org"))
+
+    def test_nouveautes_les_plus_recentes_d_abord(self):
+        for i in range(9):
+            Livre.objects.create(titre=f"Ancien {i}", auteur="", annee=2024, type="nouveaute")
+        recent = Livre.objects.create(titre="Récent", auteur="", annee=2026, type="nouveaute")
+        nouveautes = self.client.get("/ressources/livres").context["nouveautes"]
+        self.assertEqual(len(nouveautes), 9)
+        self.assertEqual(nouveautes[0], recent)

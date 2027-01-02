@@ -12,7 +12,7 @@ MOTS_VIDES = {
     "sur", "pour", "par", "dans", "avec", "chez",
 }
 
-EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@.]+$")
 
 
 class _Stripper(HTMLParser):
@@ -73,7 +73,7 @@ def jetons_recherche(terme: str) -> list[str]:
 
 
 def email_valide(valeur: str) -> bool:
-    return bool(EMAIL_RE.match(valeur)) and len(valeur) <= 254
+    return len(valeur) <= 254 and bool(EMAIL_RE.match(valeur))
 
 
 def url_http_sure(url: str | None) -> str | None:

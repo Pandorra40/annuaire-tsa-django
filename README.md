@@ -271,7 +271,7 @@ Restauration :
 
 ## Contribuer
 
-- Bugs et idées : ouvrir une [issue](https://github.com/Pandorra40/annuaire-tsa/issues) (pas de faille de sécu en public — voir [SECURITY.md](SECURITY.md))
+- Bugs et idées : ouvrir une [issue](https://github.com/Pandorra40/annuaire-tsa-django/issues) (pas de faille de sécu en public — voir [SECURITY.md](SECURITY.md))
 - Correctifs : fork + branche + pull request ; avant d’ouvrir la PR, lancer les tests
 - Le projet est tenu par une seule personne : les retours utilisateurs du site comptent autant que le code
 

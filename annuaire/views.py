@@ -482,8 +482,8 @@ def livres(request: HttpRequest) -> HttpResponse:
     if ids is None:
         classiques.sort(key=lambda livre: cle_tri_fr(livre.titre))
         communautaires.sort(key=lambda livre: cle_tri_fr(livre.titre))
-    # Même ordre que le proxy BnF du site en ligne : les 9 premières de la requête.
-    nouveautes.sort(key=lambda livre: livre.id or 0)
+    # Les plus récentes d'abord ; à année égale, l'ordre de la requête BnF.
+    nouveautes.sort(key=lambda livre: (-(livre.annee or 0), livre.id or 0))
     nouveautes = nouveautes[:9]
     return render(
         request,
